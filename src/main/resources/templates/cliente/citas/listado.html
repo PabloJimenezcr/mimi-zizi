@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071b29">
+
+    <title>Mis citas | Mimi y Zizi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/assets/css/main.css}" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="client-dashboard-page">
+
+    <a href="#main-content" class="dashboard-skip">
+        Saltar al contenido principal
+    </a>
+
+    <header class="dashboard-header">
+        <div class="container">
+
+            <nav class="dashboard-nav" aria-label="Navegación principal">
+
+                <a th:href="@{/cliente/inicio}" class="dashboard-brand" aria-label="Mimi y Zizi, mi cuenta">
+
+                    <img th:src="@{/assets/img/logo-mimi-zizi.png}" alt="Mimi y Zizi">
+
+                </a>
+
+                <div class="dashboard-nav__actions">
+
+                    <a th:href="@{/cliente/inicio}" class="dashboard-account">
+                        <i class="ri-arrow-left-line" aria-hidden="true"></i>
+                        Mi cuenta
+                    </a>
+
+                    <form th:action="@{/logout}" method="post">
+
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                        <button type="submit" class="dashboard-logout">
+                            <i class="ri-logout-box-r-line" aria-hidden="true"></i>
+                            <span>Cerrar sesión</span>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container client-citas-main" id="main-content" tabindex="-1">
+
+        <section class="client-citas-heading">
+
+            <div>
+                <span class="section-kicker">TU EXPERIENCIA MIMI Y ZIZI</span>
+
+                <h1>Mis <span>citas.</span></h1>
+
+                <p>
+                    Consulta tus reservas y conoce el estado de cada visita.
+                </p>
+            </div>
+
+            <a th:href="@{/cliente/horarios}" class="client-citas-new">
+                <i class="ri-add-line" aria-hidden="true"></i>
+                Agendar una cita
+            </a>
+
+        </section>
+
+        <section class="client-citas-summary">
+
+            <div>
+                <span class="client-citas-summary__label">
+                    MIS RESERVAS REGISTRADAS
+                </span>
+
+                <strong th:text="${totalCitas}">0</strong>
+            </div>
+
+            <span class="client-citas-summary__icon">
+                <i class="ri-calendar-check-line" aria-hidden="true"></i>
+            </span>
+
+        </section>
+
+        <section aria-label="Listado de mis citas">
+
+            <div th:if="${!#lists.isEmpty(citas)}" class="client-citas-grid">
+
+                <article class="client-cita-card" th:each="cita : ${citas}">
+
+                    <div class="client-cita-card__top">
+
+                        <span class="client-cita-card__icon">
+                            <i class="ri-calendar-heart-line" aria-hidden="true"></i>
+                        </span>
+
+                        <span class="client-cita-status" th:classappend="${cita.estadoClase}"
+                            th:text="${cita.estadoNombre}">
+                            Pendiente
+                        </span>
+
+                    </div>
+
+                    <div class="client-cita-card__body">
+
+                        <span class="client-cita-card__number" th:text="'RESERVA #' + ${cita.id}">
+                            RESERVA #1
+                        </span>
+
+                        <h2 th:text="${cita.mascotaNombre}">
+                            Nombre de la mascota
+                        </h2>
+
+                        <p>Detalle de tu próxima o anterior visita.</p>
+
+                    </div>
+
+                    <div class="client-cita-card__details">
+
+                        <div>
+                            <i class="ri-calendar-line" aria-hidden="true"></i>
+
+                            <span>
+                                <small>Fecha</small>
+                                <strong th:text="${cita.fechaCita}">
+                                    15/12/2026
+                                </strong>
+                            </span>
+                        </div>
+
+                        <div>
+                            <i class="ri-time-line" aria-hidden="true"></i>
+
+                            <span>
+                                <small>Horario</small>
+                                <strong>
+                                    <span th:text="${cita.horaInicio}">08:00</span>
+                                    -
+                                    <span th:text="${cita.horaFin}">09:00</span>
+                                </strong>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="client-cita-card__footer">
+
+                        <span>
+                            <i class="ri-shield-check-line" aria-hidden="true"></i>
+                            Información de tu reserva
+                        </span>
+
+                        <span th:text="${cita.estadoNombre}">
+                            Pendiente
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div th:if="${#lists.isEmpty(citas)}" class="client-citas-empty">
+
+                <div class="client-citas-empty__icon">
+                    <i class="ri-calendar-todo-line" aria-hidden="true"></i>
+                </div>
+
+                <h2>Aún no tienes citas registradas.</h2>
+
+                <p>
+                    Cuando reserves un horario, podrás consultar aquí
+                    los detalles y el estado de tu visita.
+                </p>
+
+                <a th:href="@{/cliente/horarios}" class="client-citas-new">
+                    Buscar horarios disponibles
+                    <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="dashboard-footer">
+
+        <div class="container">
+
+            <div class="dashboard-footer__inner">
+
+                <a th:href="@{/cliente/inicio}" class="dashboard-footer__brand">
+                    <img th:src="@{/assets/img/logo-mimi-zizi.png}" alt="Mimi y Zizi">
+                </a>
+
+                <p>
+                    Cuidamos a quienes hacen más felices tus días.
+                </p>
+
+                <span>
+                    © 2026 Mimi y Zizi. Todos los derechos reservados.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

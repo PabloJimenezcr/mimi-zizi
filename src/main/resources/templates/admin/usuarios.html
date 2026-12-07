@@ -78,6 +78,24 @@
 
             </section>
 
+
+            <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show" role="alert">
+
+                <i class="ri-checkbox-circle-line"></i>
+                <span th:text="${mensajeExito}"></span>
+
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+
+            <div th:if="${mensajeError}" class="alert alert-danger alert-dismissible fade show" role="alert">
+
+                <i class="ri-error-warning-line"></i>
+                <span th:text="${mensajeError}"></span>
+
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+
+
             <section class="admin-users-section" aria-labelledby="users-section-title">
 
                 <div class="admin-users-summary">
@@ -177,6 +195,7 @@
                                     <th scope="col">Rol</th>
                                     <th scope="col">Estado</th>
                                     <th scope="col">Fecha de registro</th>
+                                    <th scope="col">Acciones</th>
                                 </tr>
                             </thead>
 
@@ -248,11 +267,22 @@
                                         </span>
                                     </td>
 
+
+                                    <td>
+                                        <a th:href="@{/admin/usuarios/{id}/editar(id=${usuario.id})}"
+                                            class="btn btn-sm btn-outline-secondary"
+                                            th:aria-label="'Editar usuario ' + ${usuario.nombreCompleto}">
+
+                                            <i class="ri-edit-line" aria-hidden="true"></i>
+                                            Editar
+                                        </a>
+                                    </td>
+
                                 </tr>
 
                                 <tr th:if="${#lists.isEmpty(usuarios)}">
 
-                                    <td colspan="5">
+                                    <td colspan="6">
 
                                         <div class="admin-users-empty">
 

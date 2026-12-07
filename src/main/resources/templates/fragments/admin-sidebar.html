@@ -1,14 +1,8 @@
 <aside th:fragment="sidebar" class="admin-sidebar" id="adminSidebar" aria-label="Menú de administración">
 
-    <div class="admin-sidebar__brand">
-        <a th:href="@{/admin/inicio}" aria-label="Mimi y Zizi, inicio administrativo">
-            <img th:src="@{/assets/img/logo-mimi-zizi.png}" alt="Mimi y Zizi">
-        </a>
-
-        <button class="admin-sidebar__close" type="button" data-admin-menu-close aria-label="Cerrar menú">
-            <i class="ri-close-line" aria-hidden="true"></i>
-        </button>
-    </div>
+    <button class="admin-sidebar__close" type="button" data-admin-menu-close aria-label="Cerrar menú">
+        <i class="ri-close-line" aria-hidden="true"></i>
+    </button>
 
     <nav class="admin-nav" aria-label="Navegación principal">
 
@@ -36,11 +30,14 @@
 
             </a>
 
-            <span class="admin-nav__link is-disabled" aria-disabled="true">
-                <i class="ri-baidu-line" aria-hidden="true"></i>
-                <span>Mascotas</span>
-                <span class="admin-nav__status">Pronto</span>
-            </span>
+            <a th:href="@{/admin/citas}" class="admin-nav__link"
+                th:classappend="${paginaAdmin == 'citas'} ? ' is-active' : ''"
+                th:attr="aria-current=${paginaAdmin == 'citas'} ? 'page' : null">
+
+                <i class="ri-calendar-check-line" aria-hidden="true"></i>
+                <span>Citas</span>
+
+            </a>
         </div>
 
         <div class="admin-nav__group">

@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071b29">
+
+    <title>Citas | Mimi y Zizi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/assets/css/main.css}" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="admin-body">
+
+    <a href="#main-content" class="admin-skip-link">
+        Saltar al contenido principal
+    </a>
+
+    <div class="admin-shell">
+
+        <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+
+        <button type="button" class="admin-sidebar-backdrop" data-admin-menu-close aria-label="Cerrar menú">
+        </button>
+
+        <main class="admin-main" id="main-content" tabindex="-1">
+
+            <header class="admin-topbar">
+
+                <div class="admin-topbar__left">
+
+                    <button class="admin-menu-toggle" type="button" data-admin-menu-toggle aria-controls="adminSidebar"
+                        aria-expanded="false" aria-label="Abrir menú">
+
+                        <i class="ri-menu-2-line" aria-hidden="true"></i>
+
+                    </button>
+
+                    <nav class="admin-breadcrumb" aria-label="Ubicación">
+
+                        <a th:href="@{/admin/inicio}">
+                            Administración
+                        </a>
+
+                        <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+
+                        <strong>Citas</strong>
+
+                    </nav>
+
+                </div>
+
+                <div class="admin-topbar__identity">
+
+                    <i class="ri-shield-user-line" aria-hidden="true"></i>
+                    <span>Administrador</span>
+
+                </div>
+
+            </header>
+
+            <!-- ENCABEZADO -->
+            <section class="admin-page-heading">
+
+                <span class="section-kicker">
+                    SEGUIMIENTO DE ATENCIONES
+                </span>
+
+                <h1>Gestión de citas</h1>
+
+                <p>
+                    Organiza las reservas y acompaña cada atención de tus clientes.
+                </p>
+
+            </section>
+
+            <!-- MENSAJES -->
+            <div th:if="${mensajeExito}" class="alert alert-success alert-dismissible fade show" role="alert">
+
+                <i class="ri-checkbox-circle-line" aria-hidden="true"></i>
+                <span th:text="${mensajeExito}"></span>
+
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <div th:if="${mensajeError}" class="alert alert-danger alert-dismissible fade show" role="alert">
+
+                <i class="ri-error-warning-line" aria-hidden="true"></i>
+                <span th:text="${mensajeError}"></span>
+
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <section class="admin-citas-section">
+
+                <!-- RESUMEN -->
+                <div class="admin-citas-summary">
+
+                    <div>
+                        <span class="admin-citas-summary__label">
+                            RESERVAS ENCONTRADAS
+                        </span>
+
+                        <strong th:text="${totalCitas}">0</strong>
+
+                        <small>
+                            Resultados según los filtros seleccionados.
+                        </small>
+                    </div>
+
+                    <span class="admin-citas-summary__icon">
+                        <i class="ri-calendar-check-line" aria-hidden="true"></i>
+                    </span>
+
+                </div>
+
+                <!-- FILTROS -->
+                <section class="admin-citas-filters" aria-label="Filtros de citas">
+
+                    <div class="admin-citas-filters__heading">
+
+                        <div>
+                            <h2>Encuentra una reserva</h2>
+                            <p>Filtra por fecha, estado o información del cliente.</p>
+                        </div>
+
+                        <i class="ri-filter-3-line" aria-hidden="true"></i>
+
+                    </div>
+
+                    <form th:action="@{/admin/citas}" method="get" class="admin-citas-filter-form">
+
+                        <div class="admin-citas-filter-field">
+
+                            <label for="fechaFiltro">
+                                Fecha de atención
+                            </label>
+
+                            <div class="admin-citas-input">
+
+                                <i class="ri-calendar-line" aria-hidden="true"></i>
+
+                                <input type="date" id="fechaFiltro" name="fecha" class="form-control"
+                                    th:value="${fechaFiltro}">
+
+                            </div>
+
+                        </div>
+
+                        <div class="admin-citas-filter-field">
+
+                            <label for="estadoFiltro">
+                                Estado de la cita
+                            </label>
+
+                            <div class="admin-citas-input">
+
+                                <i class="ri-checkbox-circle-line" aria-hidden="true"></i>
+
+                                <select id="estadoFiltro" name="estadoFiltro" class="form-select">
+
+                                    <option value="">Todos los estados</option>
+
+                                    <option th:each="estado : ${estadosCita}" th:value="${estado.name()}"
+                                        th:selected="${estadoFiltro == estado.name()}" th:text="${estado.name() == 'PENDIENTE' ? 'Pendiente' :
+                                                estado.name() == 'CONFIRMADA' ? 'Confirmada' :
+                                                estado.name() == 'COMPLETADA' ? 'Completada' : 'Cancelada'}">
+                                        Pendiente
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="admin-citas-filter-field admin-citas-filter-field--search">
+
+                            <label for="busqueda">
+                                Buscar cliente o mascota
+                            </label>
+
+                            <div class="admin-citas-input">
+
+                                <i class="ri-search-line" aria-hidden="true"></i>
+
+                                <input type="search" id="busqueda" name="q" class="form-control" maxlength="160"
+                                    placeholder="Nombre, correo o mascota..." th:value="${busqueda}">
+
+                            </div>
+
+                        </div>
+
+                        <div class="admin-citas-filter-actions">
+
+                            <button type="submit" class="admin-citas-filter-button">
+
+                                <i class="ri-filter-3-line" aria-hidden="true"></i>
+                                Aplicar filtros
+
+                            </button>
+
+                            <a th:href="@{/admin/citas}" class="admin-citas-clear-button">
+                                Limpiar
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                    <!-- ACCESOS RÁPIDOS -->
+                    <div class="admin-citas-shortcuts">
+
+                        <span>Fechas rápidas:</span>
+
+                        <a th:href="@{/admin/citas(fecha=${fechaHoy})}">
+                            Hoy
+                        </a>
+
+                        <a th:href="@{/admin/citas(fecha=${fechaManana})}">
+                            Mañana
+                        </a>
+
+                        <a th:href="@{/admin/citas}">
+                            Todas las fechas
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- LISTADO -->
+                <div class="admin-citas-list-header">
+
+                    <div>
+                        <h2>Reservas registradas</h2>
+
+                        <p>
+                            Mostrando
+                            <strong th:text="${desde}">0</strong>
+                            -
+                            <strong th:text="${hasta}">0</strong>
+                            de
+                            <strong th:text="${totalCitas}">0</strong>
+                            citas
+                        </p>
+                    </div>
+
+                    <span>
+                        <i class="ri-calendar-todo-line" aria-hidden="true"></i>
+                        Directorio de citas
+                    </span>
+
+                </div>
+
+                <!-- TARJETAS -->
+                <div class="admin-citas-grid" th:if="${!#lists.isEmpty(citas)}">
+
+                    <article class="admin-cita-card" th:each="cita : ${citas}">
+
+                        <div class="admin-cita-card__header">
+
+                            <span class="admin-cita-card__number" th:text="'RESERVA #' + ${cita.id}">
+                                RESERVA #1
+                            </span>
+
+                            <span class="admin-cita-status"
+                                th:classappend="${'is-' + #strings.toLowerCase(cita.estado.name())}" th:text="${cita.estado.name() == 'PENDIENTE' ? 'Pendiente' :
+                                      cita.estado.name() == 'CONFIRMADA' ? 'Confirmada' :
+                                      cita.estado.name() == 'COMPLETADA' ? 'Completada' : 'Cancelada'}">
+                                Pendiente
+                            </span>
+
+                        </div>
+
+                        <div class="admin-cita-card__pet">
+
+                            <div class="admin-cita-pet-photo">
+
+                                <img th:if="${cita.tieneFoto}" th:src="@{/admin/citas/{id}/mascota/foto(id=${cita.id})}"
+                                    th:alt="'Fotografía de ' + ${cita.nombreMascota}" loading="lazy"
+                                    onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+
+                                <div class="admin-cita-pet-fallback" th:hidden="${cita.tieneFoto}">
+
+                                    <i class="ri-baidu-line" aria-hidden="true"></i>
+
+                                </div>
+
+                            </div>
+
+                            <div class="admin-cita-card__pet-info">
+
+                                <h3 th:text="${cita.nombreMascota}">
+                                    Nombre de mascota
+                                </h3>
+
+                                <p th:text="${cita.razaMascota != null and !#strings.isEmpty(cita.razaMascota)
+                                    ? cita.razaMascota : 'Raza no especificada'}">
+                                    Raza
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="admin-cita-card__client">
+
+                            <div>
+                                <i class="ri-user-line" aria-hidden="true"></i>
+
+                                <span>
+                                    <small>Cliente</small>
+
+                                    <strong th:text="${cita.nombreCliente}">
+                                        Nombre del cliente
+                                    </strong>
+                                </span>
+                            </div>
+
+                            <div>
+                                <i class="ri-mail-line" aria-hidden="true"></i>
+
+                                <span>
+                                    <small>Correo electrónico</small>
+
+                                    <strong th:text="${cita.correoCliente}">
+                                        correo@email.com
+                                    </strong>
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="admin-cita-card__details">
+
+                            <div>
+                                <i class="ri-calendar-line" aria-hidden="true"></i>
+
+                                <span>
+                                    <small>Fecha de atención</small>
+                                    <strong th:text="${cita.fecha}">
+                                        20/12/2026
+                                    </strong>
+                                </span>
+                            </div>
+
+                            <div>
+                                <i class="ri-time-line" aria-hidden="true"></i>
+
+                                <span>
+                                    <small>Horario</small>
+
+                                    <strong>
+                                        <span th:text="${cita.horaInicio}">08:00</span>
+                                        -
+                                        <span th:text="${cita.horaFin}">09:00</span>
+                                    </strong>
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="admin-cita-card__footer">
+
+                            <span>
+                                <i class="ri-shield-check-line" aria-hidden="true"></i>
+                                Seguimiento de atención
+                            </span>
+
+                            <div class="admin-cita-card__actions">
+
+                                <button type="button" class="admin-cita-services" data-bs-toggle="modal"
+                                    data-bs-target="#serviciosCitaModal" th:attr="
+                    data-servicios-url=@{/admin/citas/{id}/servicios(id=${cita.id})},
+                    data-cita-mascota=${cita.nombreMascota},
+                    data-cita-cliente=${cita.nombreCliente},
+                    data-cita-fecha=${cita.fecha}
+                ">
+
+                                    <i class="ri-scissors-line" aria-hidden="true"></i>
+                                    Ver servicios
+
+                                </button>
+
+                                <button type="button" class="admin-cita-manage" data-bs-toggle="modal"
+                                    data-bs-target="#gestionarCitaModal" th:attr="
+                    data-cita-id=${cita.id},
+                    data-cita-mascota=${cita.nombreMascota},
+                    data-cita-cliente=${cita.nombreCliente},
+                    data-cita-correo=${cita.correoCliente},
+                    data-cita-fecha=${cita.fecha},
+                    data-cita-horario=${cita.horaInicio + ' - ' + cita.horaFin},
+                    data-cita-estado=${cita.estado.name()},
+                    data-cita-observaciones=${cita.observacionesAdmin},
+                    data-cita-tiene-foto=${cita.tieneFoto},
+                    data-cita-foto=@{/admin/citas/{id}/mascota/foto(id=${cita.id})}
+                ">
+
+                                    Gestionar cita
+                                    <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- SIN RESULTADOS -->
+                <div th:if="${#lists.isEmpty(citas)}" class="admin-citas-empty">
+
+                    <div class="admin-citas-empty__icon">
+                        <i class="ri-calendar-search-line" aria-hidden="true"></i>
+                    </div>
+
+                    <h3>No encontramos citas.</h3>
+
+                    <p>
+                        No hay reservas que coincidan con los filtros seleccionados.
+                    </p>
+
+                    <a th:href="@{/admin/citas}" class="admin-citas-filter-button">
+                        Mostrar todas las citas
+                    </a>
+
+                </div>
+
+                <!-- PAGINACIÓN -->
+                <nav th:if="${totalPaginas > 1}" class="admin-citas-pagination" aria-label="Paginación de citas">
+
+                    <a th:if="${hayAnterior}" th:href="@{/admin/citas(
+                           fecha=${fechaFiltro},
+                           estadoFiltro=${estadoFiltro},
+                           q=${busqueda},
+                           page=${paginaActual - 1}
+                       )}" class="admin-citas-page-button" aria-label="Página anterior">
+
+                        <i class="ri-arrow-left-s-line" aria-hidden="true"></i>
+
+                    </a>
+
+                    <a th:each="numero : ${#numbers.sequence(0, totalPaginas - 1)}" th:href="@{/admin/citas(
+                           fecha=${fechaFiltro},
+                           estadoFiltro=${estadoFiltro},
+                           q=${busqueda},
+                           page=${numero}
+                       )}" th:text="${numero + 1}" class="admin-citas-page-button"
+                        th:classappend="${numero == paginaActual} ? ' is-current' : ''"
+                        th:attr="aria-current=${numero == paginaActual} ? 'page' : null">
+                        1
+                    </a>
+
+                    <a th:if="${haySiguiente}" th:href="@{/admin/citas(
+                           fecha=${fechaFiltro},
+                           estadoFiltro=${estadoFiltro},
+                           q=${busqueda},
+                           page=${paginaActual + 1}
+                       )}" class="admin-citas-page-button" aria-label="Página siguiente">
+
+                        <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+
+                    </a>
+
+                </nav>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- MODAL PARA GESTIONAR CITA -->
+    <div class="modal fade" id="gestionarCitaModal" tabindex="-1" aria-labelledby="gestionarCitaModalTitle"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content admin-cita-modal">
+
+                <div class="modal-header">
+
+                    <div>
+                        <span class="section-kicker">SEGUIMIENTO DE ATENCIÓN</span>
+
+                        <h2 class="modal-title" id="gestionarCitaModalTitle">
+                            Gestionar cita
+                        </h2>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+                <form id="gestionarCitaForm" th:action="@{/admin/citas/0/estado}"
+                    th:attr="data-action-template=@{/admin/citas/0/estado}" method="post">
+
+                    <input type="hidden" name="fechaFiltro" th:value="${fechaFiltro}">
+
+                    <input type="hidden" name="estadoFiltro" th:value="${estadoFiltro}">
+
+                    <input type="hidden" name="q" th:value="${busqueda}">
+
+                    <input type="hidden" name="page" th:value="${paginaActual}">
+
+                    <div class="modal-body">
+
+                        <div class="admin-cita-modal__context">
+
+                            <div class="admin-cita-modal__pet-photo">
+
+                                <img id="modalCitaFoto" src="" alt="" hidden>
+
+                                <div id="modalCitaFotoFallback" class="admin-cita-modal__photo-fallback">
+
+                                    <i class="ri-baidu-line" aria-hidden="true"></i>
+
+                                </div>
+
+                            </div>
+
+                            <div class="admin-cita-modal__pet-info">
+
+                                <strong id="modalCitaMascota">Mascota</strong>
+
+                                <p id="modalCitaContexto">
+                                    Cliente · Fecha · Horario
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="modalEstado" class="form-label">
+                                Estado de la cita
+                            </label>
+
+                            <select name="estado" id="modalEstado" class="form-select" required>
+
+                                <option th:each="estado : ${estadosCita}" th:value="${estado.name()}" th:text="${estado.name() == 'PENDIENTE' ? 'Pendiente' :
+                                            estado.name() == 'CONFIRMADA' ? 'Confirmada' :
+                                            estado.name() == 'COMPLETADA' ? 'Completada' : 'Cancelada'}">
+                                    Pendiente
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="modalObservaciones" class="form-label">
+                                Observaciones del administrador
+                            </label>
+
+                            <textarea name="observacionesAdmin" id="modalObservaciones" class="form-control" rows="4"
+                                maxlength="500" placeholder="Escribe las observaciones de la atención..."></textarea>
+
+                            <small class="admin-cita-modal__help">
+                                Máximo 500 caracteres.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="admin-cita-modal__cancel" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+
+                        <button type="submit" class="admin-cita-modal__save">
+
+                            <i class="ri-save-line" aria-hidden="true"></i>
+                            Guardar cambios
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODAL DE SERVICIOS DE LA CITA -->
+    <div class="modal fade" id="serviciosCitaModal" tabindex="-1" aria-labelledby="serviciosCitaModalTitle"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content admin-cita-modal">
+
+                <div class="modal-header">
+
+                    <div>
+                        <span class="section-kicker">
+                            DETALLE DE LA RESERVA
+                        </span>
+
+                        <h2 class="modal-title" id="serviciosCitaModalTitle">
+                            Servicios seleccionados
+                        </h2>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="admin-cita-modal__context">
+
+                        <div class="admin-cita-modal__icon">
+                            <i class="ri-scissors-line" aria-hidden="true"></i>
+                        </div>
+
+                        <div>
+                            <strong id="serviciosCitaMascota">
+                                Mascota
+                            </strong>
+
+                            <p id="serviciosCitaContexto">
+                                Cliente · Fecha
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div id="serviciosCitaLoading" class="admin-cita-services-message" role="status">
+
+                        <div class="spinner-border spinner-border-sm" aria-hidden="true">
+                        </div>
+
+                        <span>Consultando servicios...</span>
+
+                    </div>
+
+                    <div id="serviciosCitaError" class="alert alert-danger" role="alert" hidden>
+                    </div>
+
+                    <div id="serviciosCitaEmpty" class="admin-cita-services-message" hidden>
+
+                        No hay servicios registrados para esta cita.
+
+                    </div>
+
+                    <div id="serviciosCitaList" class="admin-cita-service-list"></div>
+
+                    <div id="serviciosCitaTotal" class="admin-cita-services-total" hidden>
+
+                        <span>Total de servicios</span>
+
+                        <strong id="serviciosCitaTotalValor">
+                            ₡0,00
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="admin-cita-modal__cancel" data-bs-dismiss="modal">
+
+                        Cerrar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}" defer></script>
+    <script th:src="@{/assets/js/admin.js}" defer></script>
+    <script th:src="@{/assets/js/admin-citas.js}" defer></script>
+
+</body>
+
+</html>

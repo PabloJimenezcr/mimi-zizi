@@ -364,7 +364,7 @@
         <!-- MIS CITAS -->
         <div class="col">
 
-          <div class="dashboard-action-card dashboard-action-card--disabled" aria-disabled="true">
+          <a th:href="@{/cliente/citas}" class="dashboard-action-card">
 
             <div class="dashboard-action-card__top">
 
@@ -372,8 +372,8 @@
                 <i class="ri-calendar-todo-line" aria-hidden="true"></i>
               </span>
 
-              <span class="dashboard-action-card__coming">
-                Próximamente
+              <span class="dashboard-action-card__arrow">
+                <i class="ri-arrow-up-right-line" aria-hidden="true"></i>
               </span>
 
             </div>
@@ -389,12 +389,12 @@
 
             </div>
 
-            <span class="dashboard-action-card__link dashboard-action-card__link--muted">
-              Historial de citas
-              <i class="ri-lock-2-line" aria-hidden="true"></i>
+            <span class="dashboard-action-card__link">
+              Consultar mis citas
+              <i class="ri-arrow-right-line" aria-hidden="true"></i>
             </span>
 
-          </div>
+          </a>
 
         </div>
 

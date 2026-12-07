@@ -75,20 +75,7 @@
     background: var(--admin-ink);
 }
 
-.admin-sidebar__brand {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 75px;
-    padding: 0 .7rem 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, .1);
-}
 
-.admin-sidebar__brand img {
-    width: 130px;
-    max-height: 65px;
-    object-fit: contain;
-}
 
 .admin-sidebar__close {
     display: none;

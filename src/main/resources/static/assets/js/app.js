@@ -150,10 +150,26 @@
 
   // Simple ritual tabs.
   const rituals = [
-    { word: 'FRESH', text: 'Baño suave, secado cuidadoso y la sensación de salir como nuevo.', image: 'https://images.unsplash.com/photo-1596492784531-6e6ebac7e15b?auto=format&fit=crop&w=1200&q=85' },
-    { word: 'STYLE', text: 'Corte y estilizado pensado para su raza, pelaje y personalidad.', image: 'https://images.unsplash.com/photo-1601758064130-2ea6f2f6fc3d?auto=format&fit=crop&w=1200&q=85' },
-    { word: 'GLOW', text: 'Detalles premium: uñas, oídos, deslanado y ese toque final.', image: 'https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1200&q=85' },
-    { word: 'HAPPY', text: 'Porque el objetivo final no es que se vea increíble: es que se vaya feliz.', image: 'https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=1200&q=85' }
+    {
+      word: 'FRESH',
+      text: 'Baño suave, secado cuidadoso y la sensación de salir como nuevo.',
+      image: '/assets/img/fresh.png'
+    },
+    {
+      word: 'STYLE',
+      text: 'Corte y estilizado pensado para su raza, pelaje y personalidad.',
+      image: '/assets/img/style.png'
+    },
+    {
+      word: 'GLOW',
+      text: 'Detalles premium: uñas, oídos, deslanado y ese toque final.',
+      image: '/assets/img/glow.png'
+    },
+    {
+      word: 'HAPPY',
+      text: 'Porque el objetivo final no es que se vea increíble: es que se vaya feliz.',
+      image: '/assets/img/happy.png'
+    }
   ];
   const ritualWord = $('#ritualWord'), ritualText = $('#ritualText'), ritualImage = $('#ritualImage');
   $$('.ritual-dot').forEach((btn, i) => btn.addEventListener('click', () => {

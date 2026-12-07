@@ -5,6 +5,8 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -12,12 +14,15 @@ public class HorarioForm {
 
     @NotNull(message = "Debes seleccionar una fecha.")
     @FutureOrPresent(message = "La fecha no puede ser anterior a hoy.")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate fecha;
 
     @NotNull(message = "Debes seleccionar la hora de inicio.")
+    @DateTimeFormat(pattern = "HH:mm")
     private LocalTime horaInicio;
 
     @NotNull(message = "Debes seleccionar la hora de finalización.")
+    @DateTimeFormat(pattern = "HH:mm")
     private LocalTime horaFin;
 
     @NotNull(message = "Debes indicar la capacidad.")

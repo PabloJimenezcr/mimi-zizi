@@ -7,6 +7,8 @@
 @use './cliente-horarios';
 @use './cliente-dashboard';
 @use './cliente-reservas';
+@use './client-citas';
+@use './admin-citas';
 $ink: #071b29;
 $ink-2: #0e2b3a;
 $pink: #ff4f8b;
@@ -474,7 +476,7 @@ img {
     height: 74%;
     left: 15%;
     top: 10%;
-    background-image: url('https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=1200&q=85');
+    background-image: url('../img/hero1.png');
     transform: rotate(-5deg)
 }
 
@@ -483,7 +485,7 @@ img {
     height: 38%;
     right: 2%;
     bottom: 7%;
-    background-image: url('https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=700&q=85');
+    background-image: url('../img/hero2.png');
     transform: rotate(7deg);
     border-width: 7px
 }
@@ -731,7 +733,7 @@ img {
     right: 4%;
     top: 10%;
     border-radius: 42% 58% 50% 50% / 55% 43% 57% 45%;
-    background: url('https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1400&q=85') center/cover;
+    background: url('../img/fresh.png') center/cover;
     box-shadow: 0 30px 90px rgba(0, 0, 0, .3);
     overflow: hidden;
     transform: rotate(4deg)
@@ -840,28 +842,7 @@ img {
     background: #fff0e8
 }
 
-.service-card__num {
-    position: absolute;
-    top: 1.5rem;
-    left: 1.5rem;
-    font: 800 2.2rem 'Manrope';
-    color: rgba(7, 27, 41, .17)
-}
 
-.service-card__icon {
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background: #fff;
-    color: $pink;
-    box-shadow: 0 12px 25px rgba(7, 27, 41, .08);
-    font-size: 1.25rem
-}
 
 .service-card__content {
     position: relative;
@@ -872,6 +853,7 @@ img {
 .service-card__content small {
     font-weight: 800;
     font-size: .62rem;
+    color: $ink !important;
     letter-spacing: .18em;
     color: $muted
 }
@@ -907,27 +889,33 @@ img {
 }
 
 .photo-bath {
-    background: url('https://images.unsplash.com/photo-1593134257782-e8953d62f6ce?auto=format&fit=crop&w=1200&q=85') center/cover
+    background: url('../img/bath.png') center/cover
 }
 
 .photo-style {
-    background: url('https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=900&q=85') center/cover
+    background: url('../img/corte.png') center/cover
 }
 
 .photo-full {
-    background: url('https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=900&q=85') center/cover
+    background: url('../img/groomingCompleto.png') center/cover
 }
 
 .photo-spa {
-    background: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85') center/cover
+    background: url('../img/spa.png') center/cover
+}
+
+.photo-muda {
+    background: url('../img/controlMuda.png') center/cover
 }
 
 .service-card__cta {
     position: absolute;
-    right: 1.1rem;
-    bottom: 1.2rem;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    left: auto;
     width: 52px;
     height: 52px;
+    border: none;
     border-radius: 50%;
     background: $pink;
     color: white;
@@ -935,7 +923,8 @@ img {
     place-items: center;
     z-index: 4;
     box-shadow: 0 15px 30px rgba(255, 79, 139, .25);
-    transition: .25s
+    transition: .25s;
+    cursor: pointer;
 }
 
 .service-card__cta:hover {
@@ -1120,7 +1109,7 @@ img {
 .story-stage__photo {
     position: absolute;
     inset: 0;
-    background: url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1600&q=85') center/cover
+    background: url('../img/bannerBg.png') center/cover
 }
 
 .story-stage__photo::after {
@@ -1170,7 +1159,7 @@ img {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: url('https://images.unsplash.com/photo-1583511655826-05700d52f4d9?auto=format&fit=crop&w=180&q=80') center/cover;
+    background: url('../img/testimonial.png') center/cover;
     border: 2px solid rgba(255, 255, 255, .7)
 }
 
@@ -2296,7 +2285,7 @@ img {
     width: 52px;
     height: 52px;
     border-radius: 17px;
-    background: url('https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=300&q=85') center/cover
+    background: url('../img/testimonial.png') center/cover
 }
 
 .phone-pet-card span,

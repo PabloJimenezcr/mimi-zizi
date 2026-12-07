@@ -16,6 +16,9 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     // Verificar si un correo ya está registrado
     boolean existsByCorreoIgnoreCase(String correo);
 
+    // Comprobar si otro usuario ya utiliza el correo
+    boolean existsByCorreoIgnoreCaseAndIdNot(String correo, Long id);
+
     // Buscar usuarios por nombre, correo o teléfono con paginación
     Page<Usuario> findByNombreCompletoContainingIgnoreCaseOrCorreoContainingIgnoreCaseOrTelefonoContainingIgnoreCase(
             String nombre,
