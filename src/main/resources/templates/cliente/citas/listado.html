@@ -17,8 +17,9 @@
 
     <link th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}" rel="stylesheet">
     <link th:href="@{/assets/css/main.css}" rel="stylesheet">
-
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <th:block th:replace="~{fragments/favicon :: favicon}"></th:block>
 </head>
 
 <body class="client-dashboard-page">
@@ -27,7 +28,9 @@
         Saltar al contenido principal
     </a>
 
+    <!-- HEADER -->
     <header class="dashboard-header">
+
         <div class="container">
 
             <nav class="dashboard-nav" aria-label="Navegación principal">
@@ -61,147 +64,395 @@
             </nav>
 
         </div>
+
     </header>
 
     <main class="container client-citas-main" id="main-content" tabindex="-1">
 
+        <!-- ENCABEZADO -->
         <section class="client-citas-heading">
 
             <div>
-                <span class="section-kicker">TU EXPERIENCIA MIMI Y ZIZI</span>
 
-                <h1>Mis <span>citas.</span></h1>
+                <span class="section-kicker">
+                    TU EXPERIENCIA MIMI Y ZIZI
+                </span>
+
+                <h1>
+                    Mis <span>citas.</span>
+                </h1>
 
                 <p>
-                    Consulta tus reservas y conoce el estado de cada visita.
+                    Organiza tus próximas visitas y recuerda cada momento
+                    especial que hemos compartido con tus mascotas.
                 </p>
+
             </div>
 
             <a th:href="@{/cliente/horarios}" class="client-citas-new">
+
                 <i class="ri-add-line" aria-hidden="true"></i>
                 Agendar una cita
+
             </a>
 
         </section>
 
-        <section class="client-citas-summary">
+        <!-- RESUMEN -->
+        <section class="client-citas-stats" aria-label="Resumen de mis citas">
 
-            <div>
-                <span class="client-citas-summary__label">
-                    MIS RESERVAS REGISTRADAS
+            <article class="client-citas-stat">
+
+                <span class="client-citas-stat__icon client-citas-stat__icon--pink">
+                    <i class="ri-calendar-check-line" aria-hidden="true"></i>
                 </span>
 
-                <strong th:text="${totalCitas}">0</strong>
-            </div>
-
-            <span class="client-citas-summary__icon">
-                <i class="ri-calendar-check-line" aria-hidden="true"></i>
-            </span>
-
-        </section>
-
-        <section aria-label="Listado de mis citas">
-
-            <div th:if="${!#lists.isEmpty(citas)}" class="client-citas-grid">
-
-                <article class="client-cita-card" th:each="cita : ${citas}">
-
-                    <div class="client-cita-card__top">
-
-                        <span class="client-cita-card__icon">
-                            <i class="ri-calendar-heart-line" aria-hidden="true"></i>
-                        </span>
-
-                        <span class="client-cita-status" th:classappend="${cita.estadoClase}"
-                            th:text="${cita.estadoNombre}">
-                            Pendiente
-                        </span>
-
-                    </div>
-
-                    <div class="client-cita-card__body">
-
-                        <span class="client-cita-card__number" th:text="'RESERVA #' + ${cita.id}">
-                            RESERVA #1
-                        </span>
-
-                        <h2 th:text="${cita.mascotaNombre}">
-                            Nombre de la mascota
-                        </h2>
-
-                        <p>Detalle de tu próxima o anterior visita.</p>
-
-                    </div>
-
-                    <div class="client-cita-card__details">
-
-                        <div>
-                            <i class="ri-calendar-line" aria-hidden="true"></i>
-
-                            <span>
-                                <small>Fecha</small>
-                                <strong th:text="${cita.fechaCita}">
-                                    15/12/2026
-                                </strong>
-                            </span>
-                        </div>
-
-                        <div>
-                            <i class="ri-time-line" aria-hidden="true"></i>
-
-                            <span>
-                                <small>Horario</small>
-                                <strong>
-                                    <span th:text="${cita.horaInicio}">08:00</span>
-                                    -
-                                    <span th:text="${cita.horaFin}">09:00</span>
-                                </strong>
-                            </span>
-                        </div>
-
-                    </div>
-
-                    <div class="client-cita-card__footer">
-
-                        <span>
-                            <i class="ri-shield-check-line" aria-hidden="true"></i>
-                            Información de tu reserva
-                        </span>
-
-                        <span th:text="${cita.estadoNombre}">
-                            Pendiente
-                        </span>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-            <div th:if="${#lists.isEmpty(citas)}" class="client-citas-empty">
-
-                <div class="client-citas-empty__icon">
-                    <i class="ri-calendar-todo-line" aria-hidden="true"></i>
+                <div>
+                    <small>Total de citas</small>
+                    <strong th:text="${totalCitas}">0</strong>
                 </div>
 
-                <h2>Aún no tienes citas registradas.</h2>
+            </article>
 
-                <p>
-                    Cuando reserves un horario, podrás consultar aquí
-                    los detalles y el estado de tu visita.
-                </p>
+            <article class="client-citas-stat">
 
-                <a th:href="@{/cliente/horarios}" class="client-citas-new">
-                    Buscar horarios disponibles
-                    <i class="ri-arrow-right-line" aria-hidden="true"></i>
-                </a>
+                <span class="client-citas-stat__icon client-citas-stat__icon--cyan">
+                    <i class="ri-calendar-event-line" aria-hidden="true"></i>
+                </span>
 
-            </div>
+                <div>
+                    <small>Próximas citas</small>
+                    <strong th:text="${totalProximas}">0</strong>
+                </div>
+
+            </article>
+
+            <article class="client-citas-stat">
+
+                <span class="client-citas-stat__icon client-citas-stat__icon--navy">
+                    <i class="ri-history-line" aria-hidden="true"></i>
+                </span>
+
+                <div>
+                    <small>Historial</small>
+                    <strong th:text="${totalHistorial}">0</strong>
+                </div>
+
+            </article>
 
         </section>
+
+        <!-- SIN CITAS REGISTRADAS -->
+        <section th:if="${#lists.isEmpty(citas)}" class="client-citas-empty">
+
+            <div class="client-citas-empty__icon">
+                <i class="ri-calendar-todo-line" aria-hidden="true"></i>
+            </div>
+
+            <h2>Aún no tienes citas registradas.</h2>
+
+            <p>
+                Cuando reserves un horario, podrás consultar aquí
+                tus próximas visitas y el historial de atenciones.
+            </p>
+
+            <a th:href="@{/cliente/horarios}" class="client-citas-new">
+
+                Buscar horarios disponibles
+
+                <i class="ri-arrow-right-line" aria-hidden="true"></i>
+
+            </a>
+
+        </section>
+
+        <!-- CONTENIDO DE CITAS -->
+        <div th:if="${!#lists.isEmpty(citas)}">
+
+            <!-- PRÓXIMAS CITAS -->
+            <section class="client-citas-group" aria-labelledby="proximas-title">
+
+                <div class="client-citas-group__heading">
+
+                    <div>
+
+                        <span class="section-kicker">
+                            PREPARA SU PRÓXIMA VISITA
+                        </span>
+
+                        <h2 id="proximas-title">
+                            Próximas citas.
+                        </h2>
+
+                        <p>
+                            Aquí encontrarás las reservas pendientes y confirmadas.
+                        </p>
+
+                    </div>
+
+                    <span class="client-citas-group__count">
+                        <i class="ri-calendar-event-line" aria-hidden="true"></i>
+
+                        <strong th:text="${totalProximas}">0</strong>
+
+                        próximas
+
+                    </span>
+
+                </div>
+
+                <div th:if="${!#lists.isEmpty(proximasCitas)}" class="client-citas-grid">
+
+                    <article class="client-cita-card" th:each="cita : ${proximasCitas}">
+
+                        <div class="client-cita-card__top">
+
+                            <span class="client-cita-card__icon">
+                                <i class="ri-calendar-heart-line" aria-hidden="true"></i>
+                            </span>
+
+                            <span class="client-cita-status" th:classappend="${cita.estadoClase}"
+                                th:text="${cita.estadoNombre}">
+                                Pendiente
+                            </span>
+
+                        </div>
+
+                        <div class="client-cita-card__body">
+
+                            <span class="client-cita-card__number" th:text="'RESERVA #' + ${cita.id}">
+                                RESERVA #1
+                            </span>
+
+                            <h3 th:text="${cita.mascotaNombre}">
+                                Nombre de la mascota
+                            </h3>
+
+                            <p>
+                                Tu próximo momento de cuidado especial.
+                            </p>
+
+                        </div>
+
+                        <div class="client-cita-card__details">
+
+                            <div>
+
+                                <i class="ri-calendar-line" aria-hidden="true"></i>
+
+                                <span>
+                                    <small>Fecha de atención</small>
+
+                                    <strong th:text="${cita.fechaCita}">
+                                        15/12/2026
+                                    </strong>
+                                </span>
+
+                            </div>
+
+                            <div>
+
+                                <i class="ri-time-line" aria-hidden="true"></i>
+
+                                <span>
+                                    <small>Horario</small>
+
+                                    <strong>
+                                        <span th:text="${cita.horaInicio}">08:00</span>
+                                        -
+                                        <span th:text="${cita.horaFin}">09:00</span>
+                                    </strong>
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="client-cita-card__footer">
+
+                            <span>
+                                <i class="ri-shield-check-line" aria-hidden="true"></i>
+
+                                Información de tu reserva
+                            </span>
+
+                            <strong th:text="${cita.estadoNombre}">
+                                Pendiente
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- SIN PRÓXIMAS CITAS -->
+                <div th:if="${#lists.isEmpty(proximasCitas)}" class="client-citas-section-empty">
+
+                    <i class="ri-calendar-check-line" aria-hidden="true"></i>
+
+                    <div>
+
+                        <strong>No tienes próximas citas.</strong>
+
+                        <p>
+                            Puedes agendar una nueva visita cuando lo necesites.
+                        </p>
+
+                    </div>
+
+                    <a th:href="@{/cliente/horarios}">
+                        Buscar horarios
+                        <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- HISTORIAL -->
+            <section class="client-citas-group client-citas-history" aria-labelledby="historial-title">
+
+                <div class="client-citas-group__heading">
+
+                    <div>
+
+                        <span class="section-kicker">
+                            SUS MOMENTOS ESPECIALES
+                        </span>
+
+                        <h2 id="historial-title">
+                            Historial de visitas.
+                        </h2>
+
+                        <p>
+                            Consulta las atenciones anteriores de tus mascotas
+                            y el estado de cada reserva.
+                        </p>
+
+                    </div>
+
+                    <span class="client-citas-group__count">
+                        <i class="ri-history-line" aria-hidden="true"></i>
+
+                        <strong th:text="${totalHistorial}">0</strong>
+
+                        registros
+
+                    </span>
+
+                </div>
+
+                <div th:if="${!#lists.isEmpty(historialCitas)}" class="client-citas-grid">
+
+                    <article class="client-cita-card client-cita-card--history" th:each="cita : ${historialCitas}">
+
+                        <div class="client-cita-card__top">
+
+                            <span class="client-cita-card__icon client-cita-card__icon--history">
+                                <i class="ri-heart-pulse-line" aria-hidden="true"></i>
+                            </span>
+
+                            <span class="client-cita-status" th:classappend="${cita.estadoClase}"
+                                th:text="${cita.estadoNombre}">
+                                Completada
+                            </span>
+
+                        </div>
+
+                        <div class="client-cita-card__body">
+
+                            <span class="client-cita-card__number" th:text="'RESERVA #' + ${cita.id}">
+                                RESERVA #1
+                            </span>
+
+                            <h3 th:text="${cita.mascotaNombre}">
+                                Nombre de la mascota
+                            </h3>
+
+                            <p>
+                                Registro de una visita de tu mascota.
+                            </p>
+
+                        </div>
+
+                        <div class="client-cita-card__details">
+
+                            <div>
+
+                                <i class="ri-calendar-line" aria-hidden="true"></i>
+
+                                <span>
+                                    <small>Fecha de atención</small>
+
+                                    <strong th:text="${cita.fechaCita}">
+                                        15/11/2026
+                                    </strong>
+                                </span>
+
+                            </div>
+
+                            <div>
+
+                                <i class="ri-time-line" aria-hidden="true"></i>
+
+                                <span>
+                                    <small>Horario registrado</small>
+
+                                    <strong>
+                                        <span th:text="${cita.horaInicio}">08:00</span>
+                                        -
+                                        <span th:text="${cita.horaFin}">09:00</span>
+                                    </strong>
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="client-cita-card__footer">
+
+                            <span>
+                                <i class="ri-history-line" aria-hidden="true"></i>
+
+                                Historial de reserva
+                            </span>
+
+                            <strong th:text="${cita.estadoNombre}">
+                                Completada
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- SIN HISTORIAL -->
+                <div th:if="${#lists.isEmpty(historialCitas)}" class="client-citas-section-empty">
+
+                    <i class="ri-heart-line" aria-hidden="true"></i>
+
+                    <div>
+
+                        <strong>Todavía no tienes visitas anteriores.</strong>
+
+                        <p>
+                            Cuando tus mascotas reciban sus atenciones,
+                            aparecerán aquí.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
 
     </main>
 
+    <!-- FOOTER -->
     <footer class="dashboard-footer">
 
         <div class="container">
@@ -209,7 +460,9 @@
             <div class="dashboard-footer__inner">
 
                 <a th:href="@{/cliente/inicio}" class="dashboard-footer__brand">
+
                     <img th:src="@{/assets/img/logo-mimi-zizi.png}" alt="Mimi y Zizi">
+
                 </a>
 
                 <p>

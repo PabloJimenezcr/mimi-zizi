@@ -468,6 +468,87 @@
 
                         </div>
 
+
+
+                        <section class="reservation-summary__loyalty" aria-labelledby="reservation-loyalty-title">
+
+                            <div class="reservation-summary__loyalty-top">
+                                <span class="reservation-summary__loyalty-icon" aria-hidden="true">
+                                    <i class="ri-gift-2-line"></i>
+                                </span>
+                                <div class="reservation-summary__loyalty-heading">
+                                    <span class="section-kicker">PROGRAMA DE RECOMPENSAS</span>
+                                    <h3 id="reservation-loyalty-title">Puntos Mimi</h3>
+                                    <p>Tu fidelidad tiene recompensa.</p>
+                                </div>
+                            </div>
+
+                            <div class="reservation-summary__loyalty-balance">
+                                <div>
+                                    <span class="reservation-summary__loyalty-label">TU SALDO DISPONIBLE</span>
+                                    <div class="reservation-summary__loyalty-points">
+                                        <strong th:text="${saldoPuntos}">8</strong>
+                                        <span>puntos</span>
+                                    </div>
+                                </div>
+                                <span class="reservation-summary__loyalty-paw" aria-hidden="true">
+                                    <i class="ri-paw-print-fill"></i>
+                                </span>
+                            </div>
+
+                            <div th:if="${saldoPuntos < canjeMinimo}" class="reservation-summary__loyalty-progress">
+                                <div class="reservation-summary__loyalty-progress-label">
+                                    <span>Progreso hacia tu primer canje</span>
+                                    <strong th:text="${progresoPuntos + '%'}">16%</strong>
+                                </div>
+                                <div class="reservation-summary__loyalty-track" role="progressbar"
+                                    aria-label="Progreso hacia el canje mínimo de 50 puntos" aria-valuemin="0"
+                                    aria-valuemax="50" th:attr="aria-valuenow=${saldoPuntos > 50 ? 50 : saldoPuntos}">
+                                    <span th:style="|width: ${progresoPuntos}%|"></span>
+                                </div>
+                                <p class="reservation-summary__loyalty-message">
+                                    Te faltan
+                                    <strong th:text="${puntosFaltantes}">42</strong>
+                                    puntos para desbloquear tu primer canje.
+                                </p>
+                                <p class="reservation-summary__loyalty-note">
+                                    Al llegar a 50 puntos podrás obtener ₡2.500 de descuento,
+                                    sujeto al límite del 20% de tu reserva.
+                                </p>
+                            </div>
+
+                            <div th:if="${saldoPuntos >= canjeMinimo}" class="reservation-summary__loyalty-redeem">
+                                <span class="reservation-summary__loyalty-ready">
+                                    <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+                                    ¡Ya puedes canjear tus puntos!
+                                </span>
+
+                                <label for="puntosAUtilizar">Puntos que deseas utilizar</label>
+                                <input type="number" id="puntosAUtilizar" th:field="*{puntosAUtilizar}" min="0" step="1"
+                                    th:attr="data-balance=${saldoPuntos},data-point-value=${valorPunto},data-minimum=${canjeMinimo},data-max-percentage=${porcentajeMaximoCanje}"
+                                    class="form-control reservation-summary__loyalty-input"
+                                    aria-describedby="puntos-ayuda puntos-feedback">
+
+                                <small id="puntos-ayuda" class="reservation-summary__loyalty-help">
+                                    Cada punto equivale a ₡50. El canje mínimo es de 50 puntos
+                                    y puedes aplicar hasta el 20% del subtotal.
+                                </small>
+
+                                <div id="puntos-feedback" class="reservation-summary__points-feedback" role="status"
+                                    aria-live="polite"></div>
+
+                                <div class="reservation-summary__discount">
+                                    <span>Descuento por puntos</span>
+                                    <strong id="summary-discount">₡0,00</strong>
+                                </div>
+
+                                <div class="reservation-field-error" th:if="${#fields.hasErrors('puntosAUtilizar')}"
+                                    th:errors="*{puntosAUtilizar}"></div>
+                            </div>
+
+                        </section>
+
+
                         <div class="reservation-summary__total">
 
                             <span>Total estimado</span>

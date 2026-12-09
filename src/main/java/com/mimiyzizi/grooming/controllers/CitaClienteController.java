@@ -29,8 +29,22 @@ public class CitaClienteController {
         List<CitaClienteDTO> citas =
                 citaService.listarCitasCliente(authentication.getName());
 
+        List<CitaClienteDTO> proximasCitas = citas.stream()
+                .filter(cita -> !cita.historica())
+                .toList();
+
+        List<CitaClienteDTO> historialCitas = citas.stream()
+                .filter(CitaClienteDTO::historica)
+                .toList();
+
         model.addAttribute("citas", citas);
+        model.addAttribute("proximasCitas", proximasCitas);
+        model.addAttribute("historialCitas", historialCitas);
+
         model.addAttribute("totalCitas", citas.size());
+        model.addAttribute("totalProximas", proximasCitas.size());
+        model.addAttribute("totalHistorial", historialCitas.size());
+
         model.addAttribute("paginaCliente", "citas");
 
         return "cliente/citas/listado";

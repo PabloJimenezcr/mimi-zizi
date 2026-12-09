@@ -29,6 +29,9 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.LinkedHashSet;
 import java.util.List;
+import com.mimiyzizi.grooming.service.PuntosService;
+import org.springframework.context.ApplicationEventPublisher;
+import java.math.BigDecimal;
 
 @Service
 public class CitaService {
@@ -40,19 +43,25 @@ public class CitaService {
         private final UsuarioRepository usuarioRepository;
         private final MascotaRepository mascotaRepository;
         private final ServicioRepository servicioRepository;
+        private final PuntosService puntosService;
+        private final ApplicationEventPublisher eventPublisher;
 
         public CitaService(
                         CitaRepository citaRepository,
                         HorarioRepository horarioRepository,
                         UsuarioRepository usuarioRepository,
                         MascotaRepository mascotaRepository,
-                        ServicioRepository servicioRepository) {
+                        ServicioRepository servicioRepository,
+                        PuntosService puntosService,
+                        ApplicationEventPublisher eventPublisher) {
 
                 this.citaRepository = citaRepository;
                 this.horarioRepository = horarioRepository;
                 this.usuarioRepository = usuarioRepository;
                 this.mascotaRepository = mascotaRepository;
                 this.servicioRepository = servicioRepository;
+                this.puntosService = puntosService;
+                this.eventPublisher = eventPublisher;
         }
 
         /**
@@ -179,6 +188,17 @@ public class CitaService {
 
                 Cita citaGuardada = citaRepository.save(cita);
 
+                BigDecimal subtotal = citaGuardada.getDetalles()
+                                .stream()
+                                .map(DetalleCita::getPrecioAplicado)
+                                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+                puntosService.registrarCanje(
+                                usuario,
+                                citaGuardada,
+                                formulario.getPuntosAUtilizar(),
+                                subtotal);
+
                 return citaGuardada.getId();
         }
 
@@ -245,7 +265,8 @@ public class CitaService {
                                 .map(CitaAdminDTO::desde);
         }
 
-        // ACTUALIZAR ESTADO Y OBSERVACIONES
+        // ACTUALIZAR ESTADO Y OBSERVACIONES Y PUNTOS
+
         @Transactional
         public void actualizarEstado(
                         Long citaId,
@@ -257,9 +278,26 @@ public class CitaService {
                                         "Debes seleccionar un estado.");
                 }
 
-                Cita cita = citaRepository.findById(citaId)
+                Cita cita = citaRepository
+                                .buscarCitaConDetallesPorId(citaId)
                                 .orElseThrow(() -> new IllegalArgumentException(
                                                 "No se encontró la cita solicitada."));
+
+                EstadoCita estadoAnterior = cita.getEstado();
+
+                if (estadoAnterior == EstadoCita.COMPLETADA
+                                && nuevoEstado != EstadoCita.COMPLETADA) {
+
+                        throw new IllegalArgumentException(
+                                        "Una atención completada no puede cambiar de estado.");
+                }
+
+                if (estadoAnterior == EstadoCita.CANCELADA
+                                && nuevoEstado != EstadoCita.CANCELADA) {
+
+                        throw new IllegalArgumentException(
+                                        "Una cita cancelada no puede reactivarse. Registra una nueva reserva.");
+                }
 
                 String observaciones = observacionesAdmin == null
                                 ? ""
@@ -276,6 +314,36 @@ public class CitaService {
                                 observaciones.isBlank() ? null : observaciones);
 
                 citaRepository.save(cita);
+
+                // Devolver los puntos utilizados si la cita se cancela.
+                if (estadoAnterior != EstadoCita.CANCELADA
+                                && nuevoEstado == EstadoCita.CANCELADA) {
+
+                        puntosService.devolverCanje(cita);
+                }
+
+                // Acumular puntos cuando la atención se completa por primera vez.
+                if (estadoAnterior != EstadoCita.COMPLETADA
+                                && nuevoEstado == EstadoCita.COMPLETADA) {
+
+                        int puntosObtenidos = puntosService.registrarAcumulacion(cita);
+
+                        if (puntosObtenidos > 0) {
+
+                                long nuevoSaldo = puntosService.obtenerSaldo(
+                                                cita.getUsuario().getId());
+
+                                eventPublisher.publishEvent(
+                                                new PuntosAcumuladosEvent(
+                                                                cita.getUsuario().getNombreCompleto(),
+                                                                cita.getUsuario().getCorreo(),
+                                                                cita.getMascota().getNombre(),
+                                                                cita.getId(),
+                                                                puntosObtenidos,
+                                                                nuevoSaldo,
+                                                                cita.getFechaCita()));
+                        }
+                }
         }
 
         /**

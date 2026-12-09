@@ -3,6 +3,8 @@ package com.mimiyzizi.grooming.dto;
 import com.mimiyzizi.grooming.domain.Cita;
 import com.mimiyzizi.grooming.domain.EstadoCita;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
 public record CitaClienteDTO(
@@ -12,11 +14,18 @@ public record CitaClienteDTO(
         String horaInicio,
         String horaFin,
         String estadoNombre,
-        String estadoClase) {
+        String estadoClase,
+        boolean historica
+) {
 
-    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final ZoneId ZONA_COSTA_RICA =
+            ZoneId.of("America/Costa_Rica");
 
-    private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter FORMATO_FECHA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    private static final DateTimeFormatter FORMATO_HORA =
+            DateTimeFormatter.ofPattern("HH:mm");
 
     public static CitaClienteDTO desde(Cita cita) {
 
@@ -36,6 +45,12 @@ public record CitaClienteDTO(
             case CANCELADA -> "is-cancelled";
         };
 
+        LocalDate hoy = LocalDate.now(ZONA_COSTA_RICA);
+
+        boolean esHistorica = cita.getFechaCita().isBefore(hoy)
+                || estado == EstadoCita.COMPLETADA
+                || estado == EstadoCita.CANCELADA;
+
         return new CitaClienteDTO(
                 cita.getId(),
                 cita.getMascota().getNombre(),
@@ -43,6 +58,8 @@ public record CitaClienteDTO(
                 cita.getHoraInicio().format(FORMATO_HORA),
                 cita.getHoraFin().format(FORMATO_HORA),
                 nombreEstado,
-                claseEstado);
+                claseEstado,
+                esHistorica
+        );
     }
 }

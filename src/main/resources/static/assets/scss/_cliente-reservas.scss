@@ -1167,3 +1167,255 @@
         flex-direction: column;
     }
 }
+
+/* =========================================================
+   PUNTOS MIMI - TARJETA DE FIDELIZACION EN RESERVAS
+========================================================= */
+
+.reservation-summary__loyalty {
+    padding: 1.05rem;
+    margin: .25rem 0 1rem;
+    background: linear-gradient(145deg, #fff7fa 0%, #fffaf5 100%);
+    border: 1px solid rgba(255, 79, 139, .16);
+    border-radius: 17px;
+}
+
+.reservation-summary__loyalty-top {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .9rem;
+}
+
+.reservation-summary__loyalty-icon {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    color: #df4d87;
+    background: #fff;
+    border: 1px solid rgba(223, 77, 135, .12);
+    border-radius: 13px;
+    font-size: 1.25rem;
+}
+
+.reservation-summary__loyalty-heading {
+    min-width: 0;
+}
+
+.reservation-summary__loyalty-heading .section-kicker {
+    display: block;
+    margin-bottom: .15rem;
+    color: #b45a7f;
+    font-size: .53rem;
+    letter-spacing: .12em;
+}
+
+.reservation-summary__loyalty-heading h3 {
+    margin: 0;
+    color: var(--reservation-ink);
+    font: 800 1rem/1.25 'Manrope', sans-serif;
+    letter-spacing: -.035em;
+}
+
+.reservation-summary__loyalty-heading p {
+    margin: .15rem 0 0;
+    color: #7d6d73;
+    font-size: .64rem;
+}
+
+.reservation-summary__loyalty-balance {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .8rem .9rem;
+    background: rgba(255, 255, 255, .82);
+    border: 1px solid rgba(7, 27, 41, .055);
+    border-radius: 12px;
+}
+
+.reservation-summary__loyalty-label {
+    display: block;
+    color: #8c7880;
+    font-size: .54rem;
+    font-weight: 800;
+    letter-spacing: .09em;
+}
+
+.reservation-summary__loyalty-points {
+    display: flex;
+    align-items: baseline;
+    gap: .35rem;
+    margin-top: .1rem;
+}
+
+.reservation-summary__loyalty-points strong {
+    color: #d94381;
+    font: 800 1.65rem/1.1 'Manrope', sans-serif;
+    letter-spacing: -.06em;
+}
+
+.reservation-summary__loyalty-points span {
+    color: #786b70;
+    font-size: .66rem;
+    font-weight: 700;
+}
+
+.reservation-summary__loyalty-paw {
+    display: grid;
+    flex: 0 0 37px;
+    width: 37px;
+    height: 37px;
+    place-items: center;
+    color: #df4d87;
+    background: #fff0f5;
+    border-radius: 50%;
+    font-size: 1.15rem;
+}
+
+.reservation-summary__loyalty-progress {
+    padding: .85rem .1rem .05rem;
+}
+
+.reservation-summary__loyalty-progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: .6rem;
+    margin-bottom: .45rem;
+    color: #75666d;
+    font-size: .61rem;
+}
+
+.reservation-summary__loyalty-progress-label strong {
+    color: #bd4b7b;
+    font-weight: 800;
+}
+
+.reservation-summary__loyalty-track {
+    height: 8px;
+    overflow: hidden;
+    background: #f0dce5;
+    border-radius: 99px;
+}
+
+.reservation-summary__loyalty-track span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #f56b9d, #d94381);
+    border-radius: inherit;
+    transition: width .25s ease;
+}
+
+.reservation-summary__loyalty-message {
+    margin: .65rem 0 .2rem;
+    color: #5d4b54;
+    font-size: .68rem;
+    line-height: 1.55;
+}
+
+.reservation-summary__loyalty-message strong {
+    color: #c83d77;
+}
+
+.reservation-summary__loyalty-note {
+    margin: .2rem 0 0;
+    color: #897a80;
+    font-size: .59rem;
+    line-height: 1.55;
+}
+
+.reservation-summary__loyalty-redeem {
+    display: grid;
+    gap: .5rem;
+    padding-top: .85rem;
+}
+
+.reservation-summary__loyalty-ready {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    color: #21815f;
+    font-size: .66rem;
+    font-weight: 800;
+}
+
+.reservation-summary__loyalty-ready i {
+    font-size: .95rem;
+}
+
+.reservation-summary__loyalty-redeem label {
+    margin-top: .15rem;
+    color: #4d5a60;
+    font-size: .66rem;
+    font-weight: 700;
+}
+
+.reservation-summary__loyalty-input {
+    min-height: 42px;
+    padding: .55rem .75rem;
+    color: var(--reservation-ink);
+    background: #fff;
+    border: 1px solid rgba(7, 27, 41, .15);
+    border-radius: 9px;
+    box-shadow: none;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.reservation-summary__loyalty-input:focus {
+    border-color: var(--reservation-pink);
+    box-shadow: 0 0 0 3px rgba(255, 79, 139, .12);
+}
+
+.reservation-summary__loyalty-help {
+    color: #82747a;
+    font-size: .59rem;
+    line-height: 1.55;
+}
+
+.reservation-summary__points-feedback {
+    color: #6f6870;
+    font-size: .63rem;
+    line-height: 1.5;
+}
+
+.reservation-summary__points-feedback:empty {
+    display: none;
+}
+
+.reservation-summary__points-feedback.is-error {
+    padding: .5rem .6rem;
+    color: #a63745;
+    background: #fff0f0;
+    border-radius: 8px;
+}
+
+.reservation-summary__points-feedback.is-success {
+    color: #21815f;
+    font-weight: 700;
+}
+
+.reservation-summary__discount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .65rem;
+    padding-top: .65rem;
+    border-top: 1px solid rgba(7, 27, 41, .08);
+    color: #69777e;
+    font-size: .66rem;
+}
+
+.reservation-summary__discount strong {
+    color: #21815f;
+    font: 800 .83rem 'Manrope', sans-serif;
+}
+
+@media (max-width: 575.98px) {
+    .reservation-summary__loyalty {
+        padding: .9rem;
+        border-radius: 14px;
+    }
+}

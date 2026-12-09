@@ -217,6 +217,51 @@
     </section>
 
 
+    <!-- PROGRAMA DE FIDELIDAD -->
+    <section class="dashboard-loyalty" aria-labelledby="dashboard-loyalty-title">
+
+      <div class="dashboard-loyalty__content">
+        <span class="section-kicker">TU FIDELIDAD TIENE RECOMPENSA</span>
+        <h2 id="dashboard-loyalty-title">Puntos Mimi</h2>
+        <p>Acumula puntos cada vez que completas una atención y utilízalos para ahorrar en tus próximas reservas.</p>
+
+        <div class="dashboard-loyalty__progress-area">
+          <div class="dashboard-loyalty__progress-label">
+            <span>Progreso hacia tu primer canje</span>
+            <strong th:text="${progresoPuntos + '%'}">16%</strong>
+          </div>
+          <div class="dashboard-loyalty__track" role="progressbar"
+            aria-label="Progreso hacia el canje mínimo de 50 puntos" aria-valuemin="0" aria-valuemax="50"
+            th:attr="aria-valuenow=${saldoPuntos > 50 ? 50 : saldoPuntos}">
+            <span th:style="|width: ${progresoPuntos}%|"></span>
+          </div>
+          <p th:if="${saldoPuntos < 50}" class="dashboard-loyalty__hint">
+            Te faltan <strong th:text="${puntosFaltantes}">42</strong> puntos para desbloquear tu primer canje.
+          </p>
+          <p th:if="${saldoPuntos >= 50}" class="dashboard-loyalty__hint dashboard-loyalty__hint--ready">
+            ¡Ya puedes utilizar tus puntos! Recuerda que el descuento máximo es del 20% de tu reserva.
+          </p>
+        </div>
+      </div>
+
+      <div class="dashboard-loyalty__balance" aria-label="Saldo de puntos">
+        <span class="dashboard-loyalty__balance-icon" aria-hidden="true">
+          <i class="ri-paw-print-fill"></i>
+        </span>
+        <span class="dashboard-loyalty__balance-label">SALDO DISPONIBLE</span>
+        <strong th:text="${saldoPuntos}">8</strong>
+        <span class="dashboard-loyalty__balance-unit">puntos</span>
+        <small>50 puntos = ₡2.500 de descuento</small>
+      </div>
+
+      <a th:href="@{/cliente/horarios}" class="dashboard-loyalty__link">
+        Seguir acumulando
+        <i class="ri-arrow-right-line" aria-hidden="true"></i>
+      </a>
+
+    </section>
+
+
     <!-- ACCESOS PRINCIPALES -->
     <section class="dashboard-management" aria-labelledby="management-title">
 

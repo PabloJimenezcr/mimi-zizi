@@ -88,4 +88,18 @@ public interface CitaRepository extends JpaRepository<Cita, Long> {
         Optional<Cita> buscarCitaConDetallesPorId(
                         @Param("id") Long id);
 
+        @Lock(LockModeType.PESSIMISTIC_WRITE)
+        @EntityGraph(attributePaths = {
+                        "usuario",
+                        "mascota",
+                        "detalles"
+        })
+        @Query("""
+                            SELECT c
+                            FROM Cita c
+                            WHERE c.id = :id
+                        """)
+        Optional<Cita> buscarCitaConDetallesYBloqueo(
+                        @Param("id") Long id);
+
 }

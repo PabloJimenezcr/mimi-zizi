@@ -278,3 +278,195 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* RESUMEN DE CITAS */
+.client-citas-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.client-citas-stat {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.3rem;
+    background: #fff;
+    border: 1px solid rgba(7, 27, 41, .07);
+    border-radius: 20px;
+
+    >div {
+        display: grid;
+        gap: .2rem;
+    }
+
+    small {
+        color: #829099;
+        font-size: .75rem;
+    }
+
+    strong {
+        color: #071b29;
+        font: 800 1.7rem 'Manrope';
+    }
+}
+
+.client-citas-stat__icon {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    font-size: 1.4rem;
+
+    &--pink {
+        color: #ff4f8b;
+        background: #fff0f5;
+    }
+
+    &--cyan {
+        color: #269caa;
+        background: #eafafa;
+    }
+
+    &--navy {
+        color: #315b79;
+        background: #eaf0f5;
+    }
+}
+
+/* SECCIONES DE PRÓXIMAS CITAS E HISTORIAL */
+.client-citas-group {
+    margin-bottom: 3.5rem;
+}
+
+.client-citas-group__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    h2 {
+        color: #071b29;
+        font: 800 clamp(1.5rem, 3vw, 2rem)/1.15 'Manrope';
+        letter-spacing: -.04em;
+        margin: .5rem 0;
+    }
+
+    p {
+        color: #71808a;
+        font-size: .88rem;
+        margin: 0;
+    }
+}
+
+.client-citas-group__count {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .65rem .9rem;
+    border-radius: 30px;
+    background: #fff;
+    border: 1px solid #e9edef;
+    color: #60717a;
+    font-size: .76rem;
+    white-space: nowrap;
+
+    i {
+        color: #ff4f8b;
+        font-size: 1rem;
+    }
+
+    strong {
+        color: #071b29;
+    }
+}
+
+/* HISTORIAL */
+.client-cita-card--history {
+    background: #fcfcfd;
+
+    .client-cita-card__icon--history {
+        background: #edf2f7;
+        color: #315b79;
+    }
+}
+
+/* ESTADOS VACÍOS POR SECCIÓN */
+.client-citas-section-empty {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.3rem;
+    border: 1px solid rgba(7, 27, 41, .07);
+    border-radius: 19px;
+    background: #fff;
+
+    >i {
+        flex: 0 0 46px;
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: #fff0f5;
+        color: #ff4f8b;
+        font-size: 1.35rem;
+        text-align: center;
+        line-height: 46px;
+    }
+
+    >div {
+        flex: 1;
+        min-width: 0;
+    }
+
+    strong {
+        color: #071b29;
+        font: 800 .9rem 'Manrope';
+    }
+
+    p {
+        color: #829099;
+        font-size: .78rem;
+        margin: .3rem 0 0;
+    }
+
+    >a {
+        color: #ec3677;
+        font-size: .78rem;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 767px) {
+    .client-citas-stats {
+        grid-template-columns: 1fr;
+        gap: .7rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .client-citas-stat {
+        padding: 1rem;
+    }
+
+    .client-citas-group__heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .client-citas-section-empty {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .client-citas-section-empty>a {
+        margin-left: calc(46px + 1rem);
+    }
+}

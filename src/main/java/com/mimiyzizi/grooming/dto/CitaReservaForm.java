@@ -4,6 +4,8 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
+import jakarta.validation.constraints.Min;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,6 +21,10 @@ public class CitaReservaForm {
 
     @NotEmpty(message = "Selecciona al menos un servicio.")
     private List<@NotNull @Positive Long> serviciosIds = new ArrayList<>();
+
+    @NotNull(message = "La cantidad de puntos no es válida.")
+    @Min(value = 0, message = "La cantidad de puntos no puede ser negativa.")
+    private Integer puntosAUtilizar = 0;
 
     public Long getHorarioId() {
         return horarioId;
@@ -43,4 +49,13 @@ public class CitaReservaForm {
     public void setServiciosIds(List<Long> serviciosIds) {
         this.serviciosIds = serviciosIds;
     }
+
+    public Integer getPuntosAUtilizar() {
+        return puntosAUtilizar;
+    }
+
+    public void setPuntosAUtilizar(Integer puntosAUtilizar) {
+        this.puntosAUtilizar = puntosAUtilizar;
+    }
+
 }
