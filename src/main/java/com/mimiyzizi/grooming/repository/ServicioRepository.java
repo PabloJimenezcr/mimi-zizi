@@ -28,6 +28,14 @@ public interface ServicioRepository extends JpaRepository<Servicio, Long> {
 
     long countByActivoFalse();
 
+    // CONTAR CUÁNTAS CITAS HAN UTILIZADO ESTE SERVICIO
+    @Query("""
+            SELECT COUNT(d)
+            FROM DetalleCita d
+            WHERE d.servicio.id = :servicioId
+            """)
+    long contarUsosEnCitas(@Param("servicioId") Long servicioId);
+
     // Búsqueda administrativa con filtros opcionales.
     @Query("""
             SELECT s

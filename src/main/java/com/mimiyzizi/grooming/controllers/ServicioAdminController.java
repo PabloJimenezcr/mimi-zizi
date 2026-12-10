@@ -28,6 +28,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.dao.DataIntegrityViolationException;
 
 @Controller
 @RequestMapping("/admin/servicios")
@@ -309,5 +310,40 @@ public class ServicioAdminController {
         model.addAttribute("paginaAdmin", "servicios");
 
         agregarAdministrador(model, authentication);
+    }
+
+    // ELIMINAR O RETIRAR SERVICIO DEL CATÁLOGO
+    @PostMapping("/{id}/eliminar")
+    public String eliminarServicio(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+
+            boolean eliminado = servicioService.eliminar(id);
+
+            redirectAttributes.addFlashAttribute(
+                    "mensajeExito",
+                    eliminado
+                            ? "El servicio se eliminó definitivamente."
+                            : "El servicio ya tenía citas asociadas. "
+                                    + "Se retiró del catálogo y se conservó su historial.");
+
+        } catch (IllegalArgumentException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "mensajeError",
+                    e.getMessage());
+
+        } catch (DataIntegrityViolationException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "mensajeError",
+                    "No se pudo eliminar el servicio porque está asociado "
+                            + "a otros registros. Se conservó la información.");
+
+        }
+
+        return "redirect:/admin/servicios";
     }
 }

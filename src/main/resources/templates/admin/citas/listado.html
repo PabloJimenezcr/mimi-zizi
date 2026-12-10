@@ -378,11 +378,6 @@
 
                         <div class="admin-cita-card__footer">
 
-                            <span>
-                                <i class="ri-shield-check-line" aria-hidden="true"></i>
-                                Seguimiento de atención
-                            </span>
-
                             <div class="admin-cita-card__actions">
 
                                 <button type="button" class="admin-cita-services" data-bs-toggle="modal"
@@ -397,6 +392,14 @@
                                     Ver servicios
 
                                 </button>
+
+                                <a th:if="${cita.estado.name() == 'COMPLETADA'}"
+                                    th:href="@{/admin/citas/{id}/puntos(id=${cita.id})}" class="admin-cita-points">
+
+                                    <i class="ri-medal-line" aria-hidden="true"></i>
+                                    Ajustar puntos
+
+                                </a>
 
                                 <button type="button" class="admin-cita-manage" data-bs-toggle="modal"
                                     data-bs-target="#gestionarCitaModal" th:attr="
@@ -429,7 +432,7 @@
                 <div th:if="${#lists.isEmpty(citas)}" class="admin-citas-empty">
 
                     <div class="admin-citas-empty__icon">
-                        <i class="ri-calendar-search-line" aria-hidden="true"></i>
+                        <i class="ri-calendar-close-line" aria-hidden="true"></i>
                     </div>
 
                     <h3>No encontramos citas.</h3>
@@ -691,7 +694,7 @@
                     <button type="button" class="admin-cita-modal__cancel" data-bs-dismiss="modal">
 
                         Cerrar
- 
+
                     </button>
 
                 </div>

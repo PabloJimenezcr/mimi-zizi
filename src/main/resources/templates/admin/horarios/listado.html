@@ -404,6 +404,24 @@
 
                                             </form>
 
+                                            <!-- ELIMINAR HORARIO -->
+                                            <form th:action="@{/admin/horarios/{id}/eliminar(id=${horario.id})}"
+                                                method="post" class="schedule-delete-form" th:attr="data-schedule-date=${horario.fecha},
+             data-schedule-time=${horario.horaInicio + ' - ' + horario.horaFin}">
+
+                                                <input type="hidden" th:name="${_csrf.parameterName}"
+                                                    th:value="${_csrf.token}">
+
+                                                <button type="submit" class="admin-schedule-action is-delete"
+                                                    th:attr="aria-label=${'Eliminar horario del ' + horario.fecha}"
+                                                    title="Eliminar horario">
+
+                                                    <i class="ri-delete-bin-line" aria-hidden="true"></i>
+
+                                                </button>
+
+                                            </form>
+
                                         </div>
 
                                     </td>

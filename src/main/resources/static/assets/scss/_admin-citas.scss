@@ -569,7 +569,7 @@
     }
 
     textarea {
-        resize: vertical;
+        resize: none;
     }
 }
 
@@ -725,6 +725,10 @@
     .admin-cita-manage {
         width: 100%;
     }
+
+    .admin-cita-points {
+        width: 100%;
+    }
 }
 
 .admin-cita-card__actions {
@@ -732,6 +736,16 @@
     align-items: center;
     flex-wrap: wrap;
     gap: .5rem;
+
+    >a,
+    >button {
+        display: inline-flex;
+        width: 160px;
+        min-height: 52px;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+    }
 }
 
 .admin-cita-services {
@@ -838,4 +852,337 @@
     .admin-cita-services {
         width: 100%;
     }
+}
+
+/* =========================================================
+   HU-25 - REGISTRO ADMINISTRATIVO DE PUNTOS
+   Mimi y Zizi Grooming
+========================================================= */
+
+/* ACCESO DESDE LAS TARJETAS DE CITAS */
+
+.admin-cita-points {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    padding: .68rem .85rem;
+    color: #28717a;
+    background: #e8fafa;
+    border: 1px solid #c9eeee;
+    border-radius: 11px;
+    font-size: .77rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.admin-cita-points:hover {
+    color: #071b29;
+    background: #c9faf9;
+    border-color: #8fe7e8;
+    transform: translateY(-1px);
+}
+
+.admin-cita-points i {
+    font-size: 1rem;
+}
+
+/* PÁGINA DE AJUSTES */
+
+.admin-points-page {
+    max-width: 1050px;
+    padding-bottom: 3rem;
+}
+
+.admin-points-heading {
+    margin: 1.5rem 0 1.7rem;
+}
+
+.admin-points-heading h1 {
+    margin: .5rem 0;
+    color: #071b29;
+    font: 800 clamp(1.7rem, 3vw, 2.2rem)/1.2 'Manrope', sans-serif;
+    letter-spacing: -.05em;
+}
+
+.admin-points-heading p {
+    margin: 0;
+    color: #829099;
+    font-size: .82rem;
+    line-height: 1.7;
+}
+
+/* CONTEXTO DE LA CITA */
+
+.admin-points-context {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr) 160px;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem;
+    margin-bottom: 1.4rem;
+    background: linear-gradient(110deg, #fff0f5, #fff8f0 60%, #effafa);
+    border: 1px solid rgba(255, 79, 139, .12);
+    border-radius: 20px;
+}
+
+.admin-points-context__icon {
+    display: grid;
+    width: 55px;
+    height: 55px;
+    place-items: center;
+    color: #ff4f8b;
+    background: white;
+    border-radius: 16px;
+    font-size: 1.5rem;
+}
+
+.admin-points-context__info {
+    min-width: 0;
+}
+
+.admin-points-context__info>span {
+    color: #bd5c83;
+    font-size: .58rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.admin-points-context__info h2 {
+    margin: .3rem 0 .5rem;
+    color: #071b29;
+    font: 800 1.1rem 'Manrope', sans-serif;
+}
+
+.admin-points-context__info p {
+    margin: .2rem 0;
+    color: #6c7b84;
+    font-size: .72rem;
+    overflow-wrap: anywhere;
+}
+
+.admin-points-context__info p strong {
+    color: #071b29;
+}
+
+.admin-points-context__balance {
+    display: flex;
+    min-height: 115px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: .8rem;
+    background: white;
+    border: 1px solid rgba(7, 27, 41, .07);
+    border-radius: 15px;
+}
+
+.admin-points-context__balance>span {
+    color: #829099;
+    font-size: .52rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+
+.admin-points-context__balance strong {
+    color: #071b29;
+    font: 800 2rem/1.2 'Manrope', sans-serif;
+}
+
+.admin-points-context__balance small {
+    color: #6c7b84;
+    font-size: .65rem;
+}
+
+/* FORMULARIO */
+
+.admin-points-form-card {
+    padding: clamp(1.3rem, 3vw, 2rem);
+    background: white;
+    border: 1px solid rgba(7, 27, 41, .08);
+    border-radius: 21px;
+    box-shadow: 0 12px 32px rgba(7, 27, 41, .035);
+}
+
+.admin-points-form-card__heading {
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.4rem;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.admin-points-form-card__heading h2 {
+    margin: .45rem 0;
+    color: #071b29;
+    font: 800 1.25rem 'Manrope', sans-serif;
+}
+
+.admin-points-form-card__heading p {
+    margin: 0;
+    color: #829099;
+    font-size: .76rem;
+    line-height: 1.7;
+}
+
+.admin-points-form__field {
+    margin-bottom: 1.3rem;
+}
+
+.admin-points-form__field>label {
+    display: block;
+    margin-bottom: .55rem;
+    color: #263b49;
+    font-size: .79rem;
+    font-weight: 800;
+}
+
+.admin-points-form__input {
+    position: relative;
+}
+
+.admin-points-form__input>i {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    z-index: 1;
+    color: #ff4f8b;
+    font-size: 1.1rem;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.admin-points-form__input .form-control {
+    min-height: 49px;
+    padding-left: 2.7rem;
+}
+
+.admin-points-form .form-control {
+    border: 1px solid #e5eaed;
+    border-radius: 12px;
+    font-size: .84rem;
+    box-shadow: none;
+}
+
+.admin-points-form .form-control:focus {
+    border-color: #ff4f8b;
+    box-shadow: 0 0 0 .2rem rgba(255, 79, 139, .1);
+}
+
+.admin-points-form textarea {
+    resize: vertical;
+}
+
+.admin-points-form__field>small {
+    display: block;
+    margin-top: .45rem;
+    color: #89949b;
+    font-size: .69rem;
+    line-height: 1.6;
+}
+
+/* AVISO */
+
+.admin-points-form__notice {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    background: #e8fafa;
+    border: 1px solid #c9eeee;
+    border-radius: 13px;
+}
+
+.admin-points-form__notice>i {
+    color: #28717a;
+    font-size: 1.15rem;
+}
+
+.admin-points-form__notice p {
+    margin: 0;
+    color: #355c64;
+    font-size: .7rem;
+    line-height: 1.7;
+}
+
+/* ACCIONES */
+
+.admin-points-form__actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .7rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #edf0f2;
+}
+
+.admin-points-form__cancel,
+.admin-points-form__save {
+    display: inline-flex;
+    min-height: 45px;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .75rem 1.1rem;
+    border: 0;
+    border-radius: 11px;
+    font-size: .76rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.admin-points-form__cancel {
+    color: #60717a;
+    background: #f1f4f5;
+}
+
+.admin-points-form__cancel:hover {
+    color: #071b29;
+    background: #e4eaed;
+}
+
+.admin-points-form__save {
+    color: white;
+    background: #ff4f8b;
+    cursor: pointer;
+}
+
+.admin-points-form__save:hover {
+    color: white;
+    background: #ec3677;
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .admin-points-context {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: .8rem;
+        padding: 1rem;
+    }
+
+    .admin-points-context__icon {
+        width: 46px;
+        height: 46px;
+        font-size: 1.3rem;
+    }
+
+    .admin-points-context__balance {
+        grid-column: 1 / -1;
+        min-height: 95px;
+    }
+
+    .admin-points-form__actions {
+        flex-direction: column-reverse;
+    }
+
+    .admin-points-form__cancel,
+    .admin-points-form__save {
+        width: 100%;
+    }
+
 }

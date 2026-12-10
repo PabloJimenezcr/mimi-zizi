@@ -154,4 +154,28 @@ public class ServicioService {
                 .orElseThrow(() -> new IllegalArgumentException(
                         "No se encontró el servicio solicitado."));
     }
+
+    // ELIMINAR O RETIRAR UN SERVICIO DEL CATÁLOGO
+    @Transactional
+    public boolean eliminar(Long id) {
+
+        Servicio servicio = obtenerServicio(id);
+
+        long usosEnCitas = servicioRepository.contarUsosEnCitas(id);
+
+        // Si tiene historial, se conserva y se desactiva.
+        if (usosEnCitas > 0) {
+
+            servicio.setActivo(false);
+
+            servicioRepository.save(servicio);
+
+            return false;
+        }
+
+        // Si nunca se utilizó, puede eliminarse definitivamente.
+        servicioRepository.delete(servicio);
+
+        return true;
+    }
 }

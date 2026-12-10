@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071b29">
+
+    <title>Mis Puntos | Mimi y Zizi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/assets/css/main.css}" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <th:block th:replace="~{fragments/favicon :: favicon}"></th:block>
+</head>
+
+<body class="client-dashboard-page">
+
+    <a href="#main-content" class="dashboard-skip">
+        Saltar al contenido principal
+    </a>
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+
+        <div class="container">
+
+            <nav class="dashboard-nav" aria-label="Navegación principal">
+
+                <a th:href="@{/cliente/inicio}" class="dashboard-brand" aria-label="Mimi y Zizi, mi cuenta">
+
+                    <img th:src="@{/assets/img/logo-mimi-zizi.png}" alt="Mimi y Zizi">
+
+                </a>
+
+                <div class="dashboard-nav__actions">
+
+                    <a th:href="@{/cliente/inicio}" class="dashboard-account">
+                        <i class="ri-arrow-left-line" aria-hidden="true"></i>
+                        Mi cuenta
+                    </a>
+
+                    <form th:action="@{/logout}" method="post">
+
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                        <button type="submit" class="dashboard-logout">
+                            <i class="ri-logout-box-r-line" aria-hidden="true"></i>
+                            <span>Cerrar sesión</span>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="container client-points-main" id="main-content" tabindex="-1">
+
+        <!-- ENCABEZADO -->
+        <section class="client-points-heading">
+
+            <div>
+
+                <span class="section-kicker">
+                    TU FIDELIDAD TIENE RECOMPENSA
+                </span>
+
+                <h1>
+                    Mis <span>Puntos Mimi.</span>
+                </h1>
+
+                <p>
+                    Cada visita cuenta. Consulta tus puntos acumulados,
+                    los descuentos utilizados y todos tus movimientos.
+                </p>
+
+            </div>
+
+            <a th:href="@{/cliente/horarios}" class="client-points-booking">
+                <i class="ri-calendar-heart-line" aria-hidden="true"></i>
+                Agendar una cita
+            </a>
+
+        </section>
+
+        <!-- SALDO PRINCIPAL -->
+        <section class="client-points-balance" aria-labelledby="points-balance-title">
+
+            <div class="client-points-balance__content">
+
+                <span class="client-points-balance__eyebrow">
+                    <i class="ri-paw-print-fill" aria-hidden="true"></i>
+                    PROGRAMA DE FIDELIDAD
+                </span>
+
+                <h2 id="points-balance-title">
+                    Tu esfuerzo tiene recompensa.
+                </h2>
+
+                <p>
+                    Disfruta de beneficios por confiar en nosotros para
+                    cuidar a tus mascotas.
+                </p>
+
+                <div class="client-points-progress">
+
+                    <div class="client-points-progress__label">
+                        <span>Progreso hacia tu próximo canje</span>
+
+                        <strong th:text="${resumenPuntos.progresoCanje + '%'}">
+                            40%
+                        </strong>
+                    </div>
+
+                    <div class="client-points-progress__track" role="progressbar"
+                        aria-label="Progreso hacia el canje mínimo de 50 puntos" aria-valuemin="0" aria-valuemax="50"
+                        th:attr="aria-valuenow=${resumenPuntos.saldoActual > 50 ? 50 : resumenPuntos.saldoActual}">
+
+                        <span th:style="|width: ${resumenPuntos.progresoCanje}%|"></span>
+
+                    </div>
+
+                    <p th:if="${resumenPuntos.saldoActual < 50}" class="client-points-progress__message">
+
+                        Te faltan
+                        <strong th:text="${resumenPuntos.puntosFaltantes}">30</strong>
+                        puntos para desbloquear tu primer canje.
+
+                    </p>
+
+                    <p th:if="${resumenPuntos.saldoActual >= 50}"
+                        class="client-points-progress__message client-points-progress__message--ready">
+
+                        ¡Ya puedes utilizar tus puntos!
+                        Recuerda que el descuento máximo es del 20% de tu reserva.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="client-points-balance__card">
+
+                <span class="client-points-balance__icon" aria-hidden="true">
+                    <i class="ri-gift-2-fill"></i>
+                </span>
+
+                <span class="client-points-balance__label">
+                    SALDO DISPONIBLE
+                </span>
+
+                <strong th:text="${resumenPuntos.saldoActual}">
+                    20
+                </strong>
+
+                <span>puntos</span>
+
+                <small>
+                    50 puntos = ₡2.500 de descuento
+                </small>
+
+            </div>
+
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section class="client-points-stats" aria-label="Resumen de movimientos de puntos">
+
+            <article class="client-points-stat">
+
+                <span class="client-points-stat__icon client-points-stat__icon--earned">
+                    <i class="ri-add-circle-line" aria-hidden="true"></i>
+                </span>
+
+                <div>
+                    <small>Total acumulado</small>
+                    <strong th:text="${resumenPuntos.totalAcumulado}">0</strong>
+                    <span>puntos ganados</span>
+                </div>
+
+            </article>
+
+            <article class="client-points-stat">
+
+                <span class="client-points-stat__icon client-points-stat__icon--redeemed">
+                    <i class="ri-coupon-3-line" aria-hidden="true"></i>
+                </span>
+
+                <div>
+                    <small>Total canjeado</small>
+                    <strong th:text="${resumenPuntos.totalCanjeado}">0</strong>
+                    <span>puntos utilizados</span>
+                </div>
+
+            </article>
+
+            <article class="client-points-stat">
+
+                <span class="client-points-stat__icon client-points-stat__icon--returned">
+                    <i class="ri-arrow-go-back-line" aria-hidden="true"></i>
+                </span>
+
+                <div>
+                    <small>Total devuelto</small>
+                    <strong th:text="${resumenPuntos.totalDevuelto}">0</strong>
+                    <span>puntos recuperados</span>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- HISTORIAL -->
+        <section class="client-points-history" aria-labelledby="points-history-title">
+
+            <div class="client-points-history__heading">
+
+                <div>
+
+                    <span class="section-kicker">
+                        TU ACTIVIDAD
+                    </span>
+
+                    <h2 id="points-history-title">
+                        Historial de movimientos.
+                    </h2>
+
+                    <p>
+                        Consulta cómo se han generado y utilizado tus Puntos Mimi.
+                    </p>
+
+                </div>
+
+                <span class="client-points-history__count">
+
+                    <i class="ri-exchange-funds-line" aria-hidden="true"></i>
+
+                    <strong th:text="${resumenPuntos.totalMovimientos}">
+                        0
+                    </strong>
+
+                    movimientos
+
+                </span>
+
+            </div>
+
+            <!-- SIN MOVIMIENTOS -->
+            <div th:if="${#lists.isEmpty(resumenPuntos.movimientos)}" class="client-points-empty">
+
+                <span class="client-points-empty__icon">
+                    <i class="ri-gift-line" aria-hidden="true"></i>
+                </span>
+
+                <h3>Todavía no tienes movimientos.</h3>
+
+                <p>
+                    Cuando completes una atención, tus puntos aparecerán aquí.
+                    ¡Tu próxima recompensa está más cerca de lo que imaginas!
+                </p>
+
+                <a th:href="@{/cliente/horarios}" class="client-points-booking">
+                    Descubrir horarios
+                    <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                </a>
+
+            </div>
+
+            <!-- LISTADO DE MOVIMIENTOS -->
+            <div th:if="${!#lists.isEmpty(resumenPuntos.movimientos)}" class="client-points-list">
+
+                <article class="client-points-movement" th:classappend="${movimiento.tipoClase}"
+                    th:each="movimiento : ${resumenPuntos.movimientos}">
+
+                    <div class="client-points-movement__icon" aria-hidden="true">
+
+                        <i class="ri-exchange-funds-line"></i>
+
+                    </div>
+
+                    <div class="client-points-movement__content">
+
+                        <div class="client-points-movement__top">
+
+                            <div>
+
+                                <h3 th:text="${movimiento.tipoNombre}">
+                                    Puntos acumulados
+                                </h3>
+
+                                <span th:text="${movimiento.fechaMovimiento}">
+                                    10/12/2026 14:30
+                                </span>
+
+                            </div>
+
+                            <strong class="client-points-movement__amount" th:text="${movimiento.cantidadFormateada}">
+                                +20
+                            </strong>
+
+                        </div>
+
+                        <p th:text="${movimiento.motivo}">
+                            Puntos acumulados por completar una atención.
+                        </p>
+
+                        <div class="client-points-movement__details">
+
+                            <span>
+                                <i class="ri-paw-print-line" aria-hidden="true"></i>
+
+                                <span th:text="${movimiento.mascotaNombre}">
+                                    Luna
+                                </span>
+                            </span>
+
+                            <span th:if="${movimiento.citaId != null}">
+                                <i class="ri-calendar-check-line" aria-hidden="true"></i>
+
+                                Reserva #
+
+                                <strong th:text="${movimiento.citaId}">
+                                    125
+                                </strong>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMACIÓN -->
+        <section class="client-points-info">
+
+            <span class="client-points-info__icon">
+                <i class="ri-lightbulb-line" aria-hidden="true"></i>
+            </span>
+
+            <div>
+
+                <strong>¿Cómo funcionan tus Puntos Mimi?</strong>
+
+                <p>
+                    Ganas 1 punto por cada ₡1.000 elegibles de servicios
+                    cuando la atención se completa. Cada punto equivale a ₡50
+                    de descuento. El canje mínimo es de 50 puntos y puedes
+                    utilizar hasta el 20% del subtotal de tu reserva.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+
+        <div class="container">
+
+            <div class="dashboard-footer__inner">
+
+                <a th:href="@{/cliente/inicio}" class="dashboard-footer__brand">
+                    <img th:src="@{/assets/img/logo-mimi-zizi.png}" alt="Mimi y Zizi">
+                </a>
+
+                <p>
+                    Cuidamos a quienes hacen más felices tus días.
+                </p>
+
+                <span>
+                    © 2026 Mimi y Zizi. Todos los derechos reservados.
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

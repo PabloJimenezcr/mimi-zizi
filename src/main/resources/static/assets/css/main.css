@@ -397,7 +397,9 @@
   font-size: 3.7rem;
 }
 
-/* Módulos */
+/* =========================================================
+   MÓDULOS DEL DASHBOARD
+========================================================= */
 .admin-modules {
   padding-top: 2.8rem;
 }
@@ -429,35 +431,44 @@
 }
 
 .admin-module-card {
-  min-height: 205px;
-  padding: 1.35rem;
+  display: flex;
+  min-width: 0;
+  min-height: 235px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.4rem;
+  color: var(--admin-ink);
   background: white;
   border: 1px solid var(--admin-border);
   border-radius: 20px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .admin-module-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 40px rgba(7, 27, 41, 0.07);
+  color: var(--admin-ink);
+  transform: translateY(-4px);
+  border-color: rgba(255, 79, 139, 0.25);
+  box-shadow: 0 18px 40px rgba(7, 27, 41, 0.08);
 }
 
 .admin-module-card__top {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.7rem;
 }
 
 .admin-module-card__icon {
   display: grid;
-  width: 46px;
-  height: 46px;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
   place-items: center;
   color: var(--admin-pink);
   background: rgba(255, 79, 139, 0.1);
-  border-radius: 14px;
-  font-size: 1.35rem;
+  border-radius: 15px;
+  font-size: 1.4rem;
 }
 
 .admin-module-card:nth-child(2) .admin-module-card__icon,
@@ -473,16 +484,26 @@
 }
 
 .admin-module-card__status {
-  padding: 0.35rem 0.55rem;
-  color: #647681;
-  background: #f1f4f5;
-  border-radius: 7px;
-  font-size: 0.62rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.38rem 0.6rem;
+  color: #16845f;
+  background: #e9f8f1;
+  border-radius: 8px;
+  font-size: 0.63rem;
   font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-module-card__status--context {
+  color: #237d86;
+  background: #e8fafa;
 }
 
 .admin-module-card h3 {
   margin: 1.2rem 0 0.45rem;
+  color: var(--admin-ink);
   font: 800 1.05rem "Manrope", sans-serif;
   letter-spacing: -0.025em;
 }
@@ -491,10 +512,32 @@
   margin: 0;
   color: var(--admin-muted);
   font-size: 0.79rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
-/* Nota informativa */
+.admin-module-card__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 1.2rem;
+  color: #d93670;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.admin-module-card__action i {
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.admin-module-card:hover .admin-module-card__action i {
+  transform: translateX(4px);
+}
+
+/* =========================================================
+   INFORMACIÓN DEL DASHBOARD
+========================================================= */
 .admin-information {
   display: flex;
   align-items: flex-start;
@@ -507,6 +550,7 @@
 }
 
 .admin-information i {
+  flex: 0 0 auto;
   margin-top: 0.1rem;
   color: #237d86;
   font-size: 1.2rem;
@@ -594,7 +638,7 @@
     grid-template-columns: 1fr;
   }
   .admin-module-card {
-    min-height: 180px;
+    min-height: 220px;
   }
   .admin-section-heading {
     align-items: flex-start;
@@ -4047,6 +4091,11 @@ html.site-loader-active body {
   background: #e9f8f1;
 }
 
+.admin-schedule-action.is-delete {
+  color: #c14e58;
+  background: #fff0f0;
+}
+
 .admin-schedule-action:hover {
   color: white;
   background: var(--admin-ink);
@@ -6780,40 +6829,227 @@ a.dashboard-action-card:hover .dashboard-action-card__link i {
   color: var(--dash-pink);
 }
 
-/* FOOTER */
+/* =========================================================
+   FOOTER - CLIENTE
+   Mimi y Zizi Grooming
+========================================================= */
 .dashboard-footer {
-  padding: 1.5rem 0;
-  background: white;
+  position: relative;
+  overflow: hidden;
+  padding: 3.2rem 0 1.2rem;
+  background: linear-gradient(125deg, #fff 0%, #fff8fb 60%, #effafa 100%);
   border-top: 1px solid var(--dash-line);
+}
+.dashboard-footer::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #ff4f8b, #ff91b8, #8fe7e8);
+  content: "";
 }
 
 .dashboard-footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(140px, 0.65fr) minmax(260px, 0.9fr);
+  align-items: start;
+  gap: 3rem;
+  padding-bottom: 2.5rem;
 }
 
 .dashboard-footer__brand img {
   display: block;
-  width: 88px;
-  max-height: 52px;
+  width: 112px;
+  max-height: 65px;
   object-fit: contain;
 }
 
-.dashboard-footer p {
+.dashboard-footer__description {
+  max-width: 330px;
+  margin: 1rem 0;
+  color: var(--dash-muted);
+  font-size: 0.76rem;
+  line-height: 1.8;
+}
+
+.dashboard-footer__promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #bf4979;
+  font-size: 0.67rem;
+  font-weight: 800;
+}
+.dashboard-footer__promise i {
+  font-size: 0.95rem;
+}
+
+/* NAVEGACIÓN */
+.dashboard-footer__nav {
+  padding-top: 0.5rem;
+}
+.dashboard-footer__nav h2 {
+  margin: 0 0 1.2rem;
+  color: var(--dash-ink);
+  font: 800 0.85rem "Manrope", sans-serif;
+}
+.dashboard-footer__nav ul {
+  display: grid;
+  gap: 0.8rem;
   margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dashboard-footer__nav a {
   color: var(--dash-muted);
-  font-size: 0.69rem;
-  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+.dashboard-footer__nav a:hover {
+  color: var(--dash-pink);
 }
 
-.dashboard-footer__inner > span {
-  color: var(--dash-muted);
-  font-size: 0.62rem;
-  text-align: right;
+/* BLOQUE DE RESERVA */
+.dashboard-footer__booking {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+  color: white;
+  background: radial-gradient(circle at 95% 5%, rgba(143, 231, 232, 0.18), transparent 35%), linear-gradient(145deg, #071b29, #123849);
+  border-radius: 20px;
+  box-shadow: 0 14px 30px rgba(7, 27, 41, 0.1);
 }
 
+.dashboard-footer__booking-kicker {
+  color: var(--dash-cyan);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.dashboard-footer__booking-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  margin: 1rem 0 0.8rem;
+  place-items: center;
+  color: var(--dash-ink);
+  background: var(--dash-cyan);
+  border-radius: 13px;
+  font-size: 1.3rem;
+}
+
+.dashboard-footer__booking h2 {
+  margin: 0 0 0.5rem;
+  color: white;
+  font: 800 1.1rem/1.35 "Manrope", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.dashboard-footer__booking p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+
+.dashboard-footer__booking > a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  margin-top: 1.2rem;
+  color: white;
+  background: var(--dash-pink);
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.dashboard-footer__booking > a:hover {
+  color: white;
+  background: #e83c79;
+  transform: translateY(-2px);
+}
+
+/* FRANJA INFERIOR */
+.dashboard-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--dash-line);
+}
+.dashboard-footer__bottom > span {
+  color: var(--dash-muted);
+  font-size: 0.64rem;
+}
+
+.dashboard-footer__credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.dashboard-footer__credit i {
+  color: var(--dash-pink);
+  font-size: 0.9rem;
+}
+
+.dashboard-footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--dash-ink);
+  font-size: 0.67rem;
+  font-weight: 800;
+  transition: color 0.2s ease;
+}
+.dashboard-footer__top:hover {
+  color: var(--dash-pink);
+}
+
+/* TABLET */
+@media (max-width: 991.98px) {
+  .dashboard-footer__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 0.7fr);
+    gap: 2rem;
+  }
+  .dashboard-footer__booking {
+    grid-column: 1/-1;
+  }
+}
+/* MÓVIL */
+@media (max-width: 575.98px) {
+  .dashboard-footer {
+    padding-top: 2.5rem;
+  }
+  .dashboard-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+    padding-bottom: 1.8rem;
+  }
+  .dashboard-footer__description {
+    max-width: 100%;
+  }
+  .dashboard-footer__booking {
+    grid-column: auto;
+  }
+  .dashboard-footer__bottom {
+    align-items: center;
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+  }
+  .dashboard-footer__bottom > span {
+    text-align: center;
+  }
+}
 /* RESPONSIVE */
 @media (max-width: 991.98px) {
   .dashboard-booking {
@@ -6911,14 +7147,6 @@ a.dashboard-action-card:hover .dashboard-action-card__link i {
   }
   .dashboard-help__link {
     margin-left: 3.8rem;
-  }
-  .dashboard-footer__inner {
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-  .dashboard-footer p,
-  .dashboard-footer__inner > span {
-    text-align: center;
   }
 }
 /* MOVIMIENTO REDUCIDO */
@@ -7137,6 +7365,646 @@ a.dashboard-action-card:hover .dashboard-action-card__link i {
   .dashboard-loyalty__balance small {
     grid-column: 1/-1;
     margin-top: 0.6rem;
+  }
+}
+/* =========================================================
+   HU-24 - HISTORIAL DE PUNTOS DEL CLIENTE
+   Mimi y Zizi Grooming
+========================================================= */
+.client-points-main {
+  min-height: calc(100vh - 175px);
+  padding-top: 2.7rem;
+  padding-bottom: 4rem;
+}
+
+/* ENCABEZADO */
+.client-points-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.client-points-heading h1 {
+  margin: 0.55rem 0 0.5rem;
+  color: var(--dash-ink);
+  font: 800 clamp(2rem, 4vw, 2.8rem)/1.15 "Manrope", sans-serif;
+  letter-spacing: -0.06em;
+}
+
+.client-points-heading h1 span {
+  color: var(--dash-pink);
+}
+
+.client-points-heading p {
+  max-width: 650px;
+  margin: 0;
+  color: var(--dash-muted);
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.client-points-booking {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.15rem;
+  color: white;
+  background: var(--dash-ink);
+  border-radius: 11px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.client-points-booking:hover {
+  color: white;
+  background: var(--dash-pink);
+  transform: translateY(-2px);
+}
+
+/* SALDO PRINCIPAL */
+.client-points-balance {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 215px;
+  align-items: center;
+  gap: 2rem;
+  overflow: hidden;
+  padding: clamp(1.6rem, 4vw, 2.7rem);
+  margin-bottom: 1.6rem;
+  background: radial-gradient(circle at 85% 15%, rgba(143, 231, 232, 0.3), transparent 30%), linear-gradient(115deg, #071b29 0%, #0e2b3a 70%, #174756 100%);
+  border-radius: 23px;
+  box-shadow: 0 18px 40px rgba(7, 27, 41, 0.1);
+}
+
+.client-points-balance__content {
+  min-width: 0;
+}
+
+.client-points-balance__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--dash-cyan);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.client-points-balance__eyebrow i {
+  font-size: 1rem;
+}
+
+.client-points-balance__content h2 {
+  margin: 0.85rem 0 0.55rem;
+  color: white;
+  font: 800 clamp(1.45rem, 3vw, 2rem)/1.2 "Manrope", sans-serif;
+  letter-spacing: -0.045em;
+}
+
+.client-points-balance__content > p {
+  max-width: 550px;
+  margin: 0 0 1.4rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+/* PROGRESO */
+.client-points-progress {
+  max-width: 560px;
+}
+
+.client-points-progress__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.64rem;
+}
+
+.client-points-progress__label strong {
+  color: var(--dash-cyan);
+  font-weight: 800;
+}
+
+.client-points-progress__track {
+  height: 9px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.17);
+  border-radius: 99px;
+}
+
+.client-points-progress__track span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff91b8, #ff4f8b);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.client-points-progress__message {
+  margin: 0.6rem 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.67rem;
+  line-height: 1.6;
+}
+
+.client-points-progress__message strong {
+  color: #ff91b8;
+}
+
+.client-points-progress__message--ready {
+  color: var(--dash-cyan);
+  font-weight: 700;
+}
+
+/* TARJETA DE SALDO */
+.client-points-balance__card {
+  display: flex;
+  min-height: 195px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 1.2rem;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 19px;
+  text-align: center;
+}
+
+.client-points-balance__icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  margin-bottom: 0.55rem;
+  color: #df4784;
+  background: #fff0f5;
+  border-radius: 14px;
+  font-size: 1.35rem;
+}
+
+.client-points-balance__label {
+  color: var(--dash-muted);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.client-points-balance__card > strong {
+  margin-top: 0.15rem;
+  color: var(--dash-ink);
+  font: 800 2.65rem/1.1 "Manrope", sans-serif;
+  letter-spacing: -0.06em;
+}
+
+.client-points-balance__card > span:not(.client-points-balance__icon) {
+  color: var(--dash-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.client-points-balance__card small {
+  margin-top: 0.7rem;
+  color: #28717a;
+  font-size: 0.61rem;
+  font-weight: 700;
+}
+
+/* ESTADÍSTICAS */
+.client-points-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.client-points-stat {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.2rem;
+  background: white;
+  border: 1px solid var(--dash-line);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(7, 27, 41, 0.025);
+}
+
+.client-points-stat__icon {
+  display: grid;
+  flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 1.3rem;
+}
+
+.client-points-stat__icon--earned {
+  color: #16845f;
+  background: #e9f8f0;
+}
+
+.client-points-stat__icon--redeemed {
+  color: #d94381;
+  background: #fff0f5;
+}
+
+.client-points-stat__icon--returned {
+  color: #28717a;
+  background: #e8fafa;
+}
+
+.client-points-stat > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.client-points-stat small {
+  color: var(--dash-muted);
+  font-size: 0.65rem;
+}
+
+.client-points-stat strong {
+  color: var(--dash-ink);
+  font: 800 1.35rem/1.15 "Manrope", sans-serif;
+}
+
+.client-points-stat > div > span {
+  color: #8b989e;
+  font-size: 0.58rem;
+}
+
+/* HISTORIAL */
+.client-points-history {
+  padding: clamp(1.3rem, 3vw, 2rem);
+  background: white;
+  border: 1px solid var(--dash-line);
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(7, 27, 41, 0.035);
+}
+
+.client-points-history__heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.3rem;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid var(--dash-line);
+}
+
+.client-points-history__heading h2 {
+  margin: 0.4rem 0;
+  color: var(--dash-ink);
+  font: 800 clamp(1.3rem, 2.5vw, 1.8rem)/1.2 "Manrope", sans-serif;
+  letter-spacing: -0.045em;
+}
+
+.client-points-history__heading p {
+  margin: 0;
+  color: var(--dash-muted);
+  font-size: 0.72rem;
+  line-height: 1.7;
+}
+
+.client-points-history__count {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.8rem;
+  color: #28717a;
+  background: #e8fafa;
+  border-radius: 999px;
+  font-size: 0.6rem;
+}
+
+.client-points-history__count strong {
+  color: var(--dash-ink);
+}
+
+/* MOVIMIENTOS */
+.client-points-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.client-points-movement {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 0.2rem;
+  border-bottom: 1px solid var(--dash-line);
+}
+
+.client-points-movement:last-child {
+  border-bottom: 0;
+}
+
+.client-points-movement__icon {
+  display: grid;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  color: var(--dash-ink);
+  background: #f1f5f6;
+  border-radius: 13px;
+  font-size: 1.2rem;
+}
+
+.movement--earned .client-points-movement__icon {
+  color: #16845f;
+  background: #e9f8f0;
+}
+
+.movement--redeemed .client-points-movement__icon {
+  color: #d94381;
+  background: #fff0f5;
+}
+
+.movement--returned .client-points-movement__icon {
+  color: #28717a;
+  background: #e8fafa;
+}
+
+.movement--adjustment .client-points-movement__icon {
+  color: #92652d;
+  background: #fff4e5;
+}
+
+.client-points-movement__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.client-points-movement__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.client-points-movement__top h3 {
+  margin: 0;
+  color: var(--dash-ink);
+  font: 800 0.82rem "Manrope", sans-serif;
+}
+
+.client-points-movement__top > div > span {
+  display: block;
+  margin-top: 0.25rem;
+  color: #89969c;
+  font-size: 0.61rem;
+}
+
+.client-points-movement__amount {
+  flex: 0 0 auto;
+  font: 800 1.05rem "Manrope", sans-serif;
+  white-space: nowrap;
+}
+
+.movement--earned .client-points-movement__amount,
+.movement--returned .client-points-movement__amount {
+  color: #16845f;
+}
+
+.movement--redeemed .client-points-movement__amount {
+  color: #d94381;
+}
+
+.movement--adjustment .client-points-movement__amount {
+  color: #92652d;
+}
+
+.client-points-movement__content > p {
+  margin: 0.7rem 0;
+  color: #65757e;
+  font-size: 0.69rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.client-points-movement__details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+  color: #7b8990;
+  font-size: 0.61rem;
+}
+
+.client-points-movement__details > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.client-points-movement__details i {
+  color: var(--dash-pink);
+  font-size: 0.9rem;
+}
+
+.client-points-movement__details strong {
+  color: var(--dash-ink);
+}
+
+/* ESTADO VACÍO */
+.client-points-empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 3.2rem 1rem;
+  text-align: center;
+}
+
+.client-points-empty__icon {
+  display: grid;
+  width: 67px;
+  height: 67px;
+  place-items: center;
+  margin-bottom: 1rem;
+  color: var(--dash-pink);
+  background: #fff0f5;
+  border-radius: 21px;
+  font-size: 1.9rem;
+}
+
+.client-points-empty h3 {
+  margin: 0 0 0.5rem;
+  color: var(--dash-ink);
+  font: 800 1.05rem "Manrope", sans-serif;
+}
+
+.client-points-empty p {
+  max-width: 440px;
+  margin: 0 0 1.2rem;
+  color: var(--dash-muted);
+  font-size: 0.72rem;
+  line-height: 1.8;
+}
+
+/* INFORMACIÓN */
+.client-points-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.3rem 1.5rem;
+  margin-top: 1.7rem;
+  background: linear-gradient(105deg, #fff0f5, #fff8f0 62%, #effafa);
+  border: 1px solid rgba(255, 79, 139, 0.1);
+  border-radius: 16px;
+}
+
+.client-points-info__icon {
+  display: grid;
+  flex: 0 0 39px;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  color: var(--dash-pink);
+  background: white;
+  border-radius: 12px;
+  font-size: 1.15rem;
+}
+
+.client-points-info > div {
+  min-width: 0;
+}
+
+.client-points-info strong {
+  color: var(--dash-ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.client-points-info p {
+  margin: 0.35rem 0 0;
+  color: var(--dash-muted);
+  font-size: 0.68rem;
+  line-height: 1.75;
+}
+
+/* RESPONSIVE */
+@media (max-width: 767.98px) {
+  .client-points-balance {
+    grid-template-columns: minmax(0, 1fr) 160px;
+    gap: 1rem;
+  }
+  .client-points-balance__card {
+    min-height: 170px;
+  }
+  .client-points-stats {
+    gap: 0.65rem;
+  }
+  .client-points-stat {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.9rem;
+  }
+}
+@media (max-width: 575.98px) {
+  .client-points-main {
+    padding-top: 1.8rem;
+    padding-bottom: 3rem;
+  }
+  .client-points-heading {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .client-points-booking {
+    width: 100%;
+  }
+  .client-points-balance {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.3rem;
+    border-radius: 19px;
+  }
+  .client-points-balance__card {
+    min-height: 155px;
+  }
+  .client-points-stats {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 2rem;
+  }
+  .client-points-stat {
+    align-items: center;
+    flex-direction: row;
+  }
+  .client-points-history {
+    padding: 1.1rem;
+    border-radius: 17px;
+  }
+  .client-points-history__heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .client-points-movement {
+    gap: 0.7rem;
+  }
+  .client-points-movement__icon {
+    flex-basis: 37px;
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+  }
+  .client-points-movement__top {
+    gap: 0.5rem;
+  }
+  .client-points-movement__top h3 {
+    font-size: 0.74rem;
+  }
+  .client-points-movement__amount {
+    font-size: 0.9rem;
+  }
+  .client-points-info {
+    padding: 1rem;
+  }
+}
+/* =========================================================
+   DASHBOARD - ACCESO AL HISTORIAL DE PUNTOS
+========================================================= */
+.dashboard-loyalty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.4rem;
+  grid-column: 1/-1;
+  margin-top: -0.75rem;
+}
+
+.dashboard-loyalty__actions .dashboard-loyalty__link {
+  grid-column: auto;
+  margin-top: 0;
+}
+
+.dashboard-loyalty__link--history {
+  color: #c7467d;
+}
+
+.dashboard-loyalty__link--history:hover {
+  color: var(--dash-ink);
+}
+
+@media (max-width: 575.98px) {
+  .dashboard-loyalty__actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.85rem;
   }
 }
 /* =========================================================
@@ -9467,7 +10335,7 @@ a.dashboard-action-card:hover .dashboard-action-card__link i {
   box-shadow: 0 0 0 0.2rem rgba(255, 79, 139, 0.1);
 }
 .admin-cita-modal textarea {
-  resize: vertical;
+  resize: none;
 }
 
 .admin-cita-modal__context {
@@ -9605,12 +10473,24 @@ a.dashboard-action-card:hover .dashboard-action-card__link i {
   .admin-cita-manage {
     width: 100%;
   }
+  .admin-cita-points {
+    width: 100%;
+  }
 }
 .admin-cita-card__actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+.admin-cita-card__actions > a,
+.admin-cita-card__actions > button {
+  display: inline-flex;
+  width: 160px;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
 }
 
 .admin-cita-services {
@@ -9706,6 +10586,324 @@ a.dashboard-action-card:hover .dashboard-action-card__link i {
     align-items: stretch;
   }
   .admin-cita-services {
+    width: 100%;
+  }
+}
+/* =========================================================
+   HU-25 - REGISTRO ADMINISTRATIVO DE PUNTOS
+   Mimi y Zizi Grooming
+========================================================= */
+/* ACCESO DESDE LAS TARJETAS DE CITAS */
+.admin-cita-points {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.68rem 0.85rem;
+  color: #28717a;
+  background: #e8fafa;
+  border: 1px solid #c9eeee;
+  border-radius: 11px;
+  font-size: 0.77rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.admin-cita-points:hover {
+  color: #071b29;
+  background: #c9faf9;
+  border-color: #8fe7e8;
+  transform: translateY(-1px);
+}
+
+.admin-cita-points i {
+  font-size: 1rem;
+}
+
+/* PÁGINA DE AJUSTES */
+.admin-points-page {
+  max-width: 1050px;
+  padding-bottom: 3rem;
+}
+
+.admin-points-heading {
+  margin: 1.5rem 0 1.7rem;
+}
+
+.admin-points-heading h1 {
+  margin: 0.5rem 0;
+  color: #071b29;
+  font: 800 clamp(1.7rem, 3vw, 2.2rem)/1.2 "Manrope", sans-serif;
+  letter-spacing: -0.05em;
+}
+
+.admin-points-heading p {
+  margin: 0;
+  color: #829099;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+/* CONTEXTO DE LA CITA */
+.admin-points-context {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 160px;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem;
+  margin-bottom: 1.4rem;
+  background: linear-gradient(110deg, #fff0f5, #fff8f0 60%, #effafa);
+  border: 1px solid rgba(255, 79, 139, 0.12);
+  border-radius: 20px;
+}
+
+.admin-points-context__icon {
+  display: grid;
+  width: 55px;
+  height: 55px;
+  place-items: center;
+  color: #ff4f8b;
+  background: white;
+  border-radius: 16px;
+  font-size: 1.5rem;
+}
+
+.admin-points-context__info {
+  min-width: 0;
+}
+
+.admin-points-context__info > span {
+  color: #bd5c83;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.admin-points-context__info h2 {
+  margin: 0.3rem 0 0.5rem;
+  color: #071b29;
+  font: 800 1.1rem "Manrope", sans-serif;
+}
+
+.admin-points-context__info p {
+  margin: 0.2rem 0;
+  color: #6c7b84;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-points-context__info p strong {
+  color: #071b29;
+}
+
+.admin-points-context__balance {
+  display: flex;
+  min-height: 115px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0.8rem;
+  background: white;
+  border: 1px solid rgba(7, 27, 41, 0.07);
+  border-radius: 15px;
+}
+
+.admin-points-context__balance > span {
+  color: #829099;
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.admin-points-context__balance strong {
+  color: #071b29;
+  font: 800 2rem/1.2 "Manrope", sans-serif;
+}
+
+.admin-points-context__balance small {
+  color: #6c7b84;
+  font-size: 0.65rem;
+}
+
+/* FORMULARIO */
+.admin-points-form-card {
+  padding: clamp(1.3rem, 3vw, 2rem);
+  background: white;
+  border: 1px solid rgba(7, 27, 41, 0.08);
+  border-radius: 21px;
+  box-shadow: 0 12px 32px rgba(7, 27, 41, 0.035);
+}
+
+.admin-points-form-card__heading {
+  padding-bottom: 1.3rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.admin-points-form-card__heading h2 {
+  margin: 0.45rem 0;
+  color: #071b29;
+  font: 800 1.25rem "Manrope", sans-serif;
+}
+
+.admin-points-form-card__heading p {
+  margin: 0;
+  color: #829099;
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+
+.admin-points-form__field {
+  margin-bottom: 1.3rem;
+}
+
+.admin-points-form__field > label {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: #263b49;
+  font-size: 0.79rem;
+  font-weight: 800;
+}
+
+.admin-points-form__input {
+  position: relative;
+}
+
+.admin-points-form__input > i {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  z-index: 1;
+  color: #ff4f8b;
+  font-size: 1.1rem;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.admin-points-form__input .form-control {
+  min-height: 49px;
+  padding-left: 2.7rem;
+}
+
+.admin-points-form .form-control {
+  border: 1px solid #e5eaed;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  box-shadow: none;
+}
+
+.admin-points-form .form-control:focus {
+  border-color: #ff4f8b;
+  box-shadow: 0 0 0 0.2rem rgba(255, 79, 139, 0.1);
+}
+
+.admin-points-form textarea {
+  resize: vertical;
+}
+
+.admin-points-form__field > small {
+  display: block;
+  margin-top: 0.45rem;
+  color: #89949b;
+  font-size: 0.69rem;
+  line-height: 1.6;
+}
+
+/* AVISO */
+.admin-points-form__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 1rem;
+  margin: 1.5rem 0;
+  background: #e8fafa;
+  border: 1px solid #c9eeee;
+  border-radius: 13px;
+}
+
+.admin-points-form__notice > i {
+  color: #28717a;
+  font-size: 1.15rem;
+}
+
+.admin-points-form__notice p {
+  margin: 0;
+  color: #355c64;
+  font-size: 0.7rem;
+  line-height: 1.7;
+}
+
+/* ACCIONES */
+.admin-points-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #edf0f2;
+}
+
+.admin-points-form__cancel,
+.admin-points-form__save {
+  display: inline-flex;
+  min-height: 45px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.1rem;
+  border: 0;
+  border-radius: 11px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.admin-points-form__cancel {
+  color: #60717a;
+  background: #f1f4f5;
+}
+
+.admin-points-form__cancel:hover {
+  color: #071b29;
+  background: #e4eaed;
+}
+
+.admin-points-form__save {
+  color: white;
+  background: #ff4f8b;
+  cursor: pointer;
+}
+
+.admin-points-form__save:hover {
+  color: white;
+  background: #ec3677;
+  transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+  .admin-points-context {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+  .admin-points-context__icon {
+    width: 46px;
+    height: 46px;
+    font-size: 1.3rem;
+  }
+  .admin-points-context__balance {
+    grid-column: 1/-1;
+    min-height: 95px;
+  }
+  .admin-points-form__actions {
+    flex-direction: column-reverse;
+  }
+  .admin-points-form__cancel,
+  .admin-points-form__save {
     width: 100%;
   }
 }

@@ -219,7 +219,7 @@
                         <div class="mt-4">
 
                             <label for="capacidad" class="form-label">
-                                Capacidad de mascotas
+                                Cantidad de citas
                                 <span aria-hidden="true">*</span>
                             </label>
 
@@ -231,13 +231,13 @@
                                     th:classappend="${#fields.hasErrors('capacidad')} ? ' is-invalid' : ''" min="1"
                                     max="65535" step="1" placeholder="Ej. 3" required>
 
-                                <span>mascotas</span>
+                                <span>citas</span>
 
                             </div>
 
                             <small class="admin-schedule-help">
-                                Indica el número máximo de mascotas que
-                                podrán atenderse durante este bloque.
+                                Indica el número máximo de citas que
+                                podrán atenderse durante este horario.
                             </small>
 
                             <div class="invalid-feedback" th:if="${#fields.hasErrors('capacidad')}"

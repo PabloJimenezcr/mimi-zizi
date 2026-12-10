@@ -10,6 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" sizes="512x512" th:href="@{/assets/img/favicon.ico}">
 
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
@@ -114,7 +115,7 @@
       <div class="dashboard-booking__content">
 
         <span class="dashboard-booking__eyebrow">
-          <i class="ri-calendar-heart-line" aria-hidden="true"></i>
+          <i class="ri-calendar-line" aria-hidden="true"></i>
           SU PRÓXIMA EXPERIENCIA COMIENZA AQUÍ
         </span>
 
@@ -246,7 +247,7 @@
 
       <div class="dashboard-loyalty__balance" aria-label="Saldo de puntos">
         <span class="dashboard-loyalty__balance-icon" aria-hidden="true">
-          <i class="ri-paw-print-fill"></i>
+          <i class="ri-medal-line"></i>
         </span>
         <span class="dashboard-loyalty__balance-label">SALDO DISPONIBLE</span>
         <strong th:text="${saldoPuntos}">8</strong>
@@ -254,10 +255,21 @@
         <small>50 puntos = ₡2.500 de descuento</small>
       </div>
 
-      <a th:href="@{/cliente/horarios}" class="dashboard-loyalty__link">
-        Seguir acumulando
-        <i class="ri-arrow-right-line" aria-hidden="true"></i>
-      </a>
+      <div class="dashboard-loyalty__actions">
+
+        <a th:href="@{/cliente/horarios}" class="dashboard-loyalty__link">
+          Seguir acumulando
+          <i class="ri-arrow-right-line" aria-hidden="true"></i>
+        </a>
+
+        <a th:href="@{/cliente/puntos}" class="dashboard-loyalty__link dashboard-loyalty__link--history">
+
+          Consultar mis movimientos
+          <i class="ri-history-line" aria-hidden="true"></i>
+
+        </a>
+
+      </div>
 
     </section>
 
@@ -300,7 +312,7 @@
               </span>
 
               <span class="dashboard-action-card__arrow">
-                <i class="ri-arrow-up-right-line" aria-hidden="true"></i>
+                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
               </span>
 
             </div>
@@ -338,7 +350,7 @@
               </span>
 
               <span class="dashboard-action-card__arrow">
-                <i class="ri-arrow-up-right-line" aria-hidden="true"></i>
+                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
               </span>
 
             </div>
@@ -376,7 +388,7 @@
               </span>
 
               <span class="dashboard-action-card__arrow">
-                <i class="ri-arrow-up-right-line" aria-hidden="true"></i>
+                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
               </span>
 
             </div>
@@ -418,7 +430,7 @@
               </span>
 
               <span class="dashboard-action-card__arrow">
-                <i class="ri-arrow-up-right-line" aria-hidden="true"></i>
+                <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
               </span>
 
             </div>
@@ -492,19 +504,108 @@
 
       <div class="dashboard-footer__inner">
 
-        <a th:href="@{/cliente/inicio}" class="dashboard-footer__brand">
+        <!-- MARCA -->
+        <div class="dashboard-footer__brand-block">
 
-          <img th:src="@{/assets/img/logo-mimi-zizi.png}" alt="Mimi y Zizi">
+          <a th:href="@{/cliente/inicio}" class="dashboard-footer__brand"
+            aria-label="Mimi y Zizi, regresar a mi cuenta">
 
-        </a>
+            <img th:src="@{/assets/img/logo-mimi-zizi.png}" alt="Mimi y Zizi">
 
-        <p>
-          Cuidamos a quienes hacen más felices tus días.
-        </p>
+          </a>
+
+          <p class="dashboard-footer__description">
+            Cuidamos a quienes hacen más felices tus días.
+            Cada visita es una oportunidad para consentirlos
+            y brindarles la atención que merecen.
+          </p>
+
+          <span class="dashboard-footer__promise">
+            <i class="ri-heart-fill" aria-hidden="true"></i>
+            Todo para ellos, con mucho cariño.
+          </span>
+
+        </div>
+
+        <!-- NAVEGACIÓN -->
+        <nav class="dashboard-footer__nav" aria-label="Enlaces del pie de página">
+
+          <h2>Explora</h2>
+
+          <ul>
+
+            <li>
+              <a th:href="@{/cliente/inicio}">Mi cuenta</a>
+            </li>
+
+            <li>
+              <a th:href="@{/cliente/mascotas}">Mis mascotas</a>
+            </li>
+
+            <li>
+              <a th:href="@{/cliente/servicios}">Nuestros servicios</a>
+            </li>
+
+            <li>
+              <a th:href="@{/cliente/citas}">Mis citas</a>
+            </li>
+
+            <li>
+              <a th:href="@{/cliente/puntos}">Puntos Mimi</a>
+            </li>
+
+          </ul>
+
+        </nav>
+
+        <!-- RESERVACIONES -->
+        <div class="dashboard-footer__booking">
+
+          <span class="dashboard-footer__booking-kicker">
+            SU PRÓXIMA VISITA
+          </span>
+
+          <div class="dashboard-footer__booking-icon" aria-hidden="true">
+            <i class="ri-calendar-line"></i>
+          </div>
+
+          <h2>
+            ¡Es momento de consentirlo!
+          </h2>
+
+          <p>
+            Encuentra un horario disponible y prepara
+            una nueva experiencia de cuidado.
+          </p>
+
+          <a th:href="@{/cliente/horarios}">
+
+            Agendar una cita
+
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- FRANJA INFERIOR -->
+      <div class="dashboard-footer__bottom">
 
         <span>
           © 2026 Mimi y Zizi. Todos los derechos reservados.
         </span>
+
+        <span class="dashboard-footer__credit">
+          <i class="ri-paw-print-fill" aria-hidden="true"></i>
+          Hecho con cariño para ellos.
+        </span>
+
+        <a href="#main-content" class="dashboard-footer__top">
+          Volver arriba
+          <i class="ri-arrow-up-line" aria-hidden="true"></i>
+        </a>
 
       </div>
 

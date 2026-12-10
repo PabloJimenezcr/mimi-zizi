@@ -4,23 +4,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <meta name="theme-color" content="#071b29">
 
   <title>Panel de administración | Mimi y Zizi</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" sizes="512x512" th:href="@{/assets/img/favicon.ico}">
 
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <link th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}" rel="stylesheet">
-
   <link th:href="@{/assets/css/main.css}" rel="stylesheet">
-
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+  <th:block th:replace="~{fragments/favicon :: favicon}"></th:block>
 </head>
 
 <body class="admin-body">
@@ -31,17 +31,17 @@
 
   <div class="admin-shell">
 
-    <!-- Menú lateral -->
+    <!-- MENÚ LATERAL -->
     <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
 
-    <!-- Fondo del menú móvil -->
+    <!-- FONDO DEL MENÚ MÓVIL -->
     <button type="button" class="admin-sidebar-backdrop" data-admin-menu-close aria-label="Cerrar menú de navegación">
     </button>
 
-    <!-- Contenido principal -->
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="admin-main" id="main-content" tabindex="-1">
 
-      <!-- Barra superior -->
+      <!-- BARRA SUPERIOR -->
       <header class="admin-topbar">
 
         <div class="admin-topbar__left">
@@ -54,22 +54,28 @@
           </button>
 
           <nav class="admin-breadcrumb" aria-label="Ubicación">
+
             <span>Administración</span>
+
             <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+
             <strong>Inicio</strong>
+
           </nav>
 
         </div>
 
         <div class="admin-topbar__identity">
+
           <i class="ri-shield-user-line" aria-hidden="true"></i>
 
           <span>Administrador</span>
+
         </div>
 
       </header>
 
-      <!-- Encabezado -->
+      <!-- ENCABEZADO -->
       <section class="admin-page-heading">
 
         <span class="section-kicker">
@@ -79,204 +85,265 @@
         <h1>Panel de administración</h1>
 
         <p>
-          Gestiona las operaciones de Mimi y Zizi desde un solo lugar.
-          Aquí podrás organizar los usuarios, mascotas, servicios y citas.
+          Administra las operaciones de Mimi y Zizi desde un solo lugar.
+          Accede a los usuarios, mascotas, servicios, horarios y citas.
         </p>
 
       </section>
 
-      <!-- Bienvenida -->
+      <!-- BIENVENIDA -->
       <section class="admin-welcome" aria-labelledby="welcome-title">
 
         <div class="admin-welcome__content">
 
           <span class="admin-welcome__eyebrow">
+
             <i class="ri-sparkling-2-line" aria-hidden="true"></i>
+
             BIENVENIDO A MIMI Y ZIZI
+
           </span>
 
           <h2 id="welcome-title">
+
             ¡Hola,
+
             <span th:text="${nombreAdministrador}">
               administrador
             </span>!
+
           </h2>
 
           <p>
-            Este es tu espacio de trabajo. Desde aquí construiremos
-            las herramientas necesarias para administrar el negocio
-            y ofrecer una mejor experiencia a nuestros clientes.
+            Este es tu centro de operaciones. Desde aquí puedes
+            organizar las reservas, administrar los servicios,
+            gestionar las mascotas y mantener el control de
+            la experiencia de nuestros clientes.
           </p>
 
         </div>
 
         <div class="admin-welcome__decoration" aria-hidden="true">
-          <i class="ri-paw-print-fill"></i>
+
+          <i class="ri-emotion-happy-line"></i>
+
         </div>
 
       </section>
 
-      <!-- Módulos -->
+      <!-- MÓDULOS -->
       <section class="admin-modules" id="admin-modules" aria-labelledby="modules-title">
 
         <div class="admin-section-heading">
 
           <div>
-            <span class="section-kicker">ORGANIZACIÓN</span>
+
+            <span class="section-kicker">
+              GESTIÓN DEL NEGOCIO
+            </span>
 
             <h2 id="modules-title">
-              Módulos de gestión
+              ¿Qué deseas administrar?
             </h2>
 
             <p>
-              Las diferentes áreas que conformarán el sistema.
+              Selecciona un módulo para acceder a sus herramientas.
             </p>
+
           </div>
 
         </div>
 
         <div class="admin-module-grid">
 
-          <article class="admin-module-card">
+          <!-- USUARIOS -->
+          <a th:href="@{/admin/usuarios}" class="admin-module-card" aria-label="Abrir gestión de usuarios">
 
             <div class="admin-module-card__top">
+
               <div class="admin-module-card__icon">
                 <i class="ri-user-settings-line" aria-hidden="true"></i>
               </div>
 
               <span class="admin-module-card__status">
-                Siguiente etapa
+                Activo
               </span>
+
             </div>
 
             <h3>Usuarios y roles</h3>
 
             <p>
-              Consulta las cuentas registradas, administra
-              su información y controla sus permisos.
+              Consulta las cuentas registradas, revisa sus roles
+              y verifica el estado de acceso de cada usuario.
             </p>
 
-          </article>
+            <span class="admin-module-card__action">
+              Administrar usuarios
+              <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </span>
 
-          <article class="admin-module-card">
+          </a>
+
+          <!-- MASCOTAS -->
+          <a th:href="@{/admin/mascotas}" class="admin-module-card" aria-label="Abrir gestión de mascotas">
 
             <div class="admin-module-card__top">
+
               <div class="admin-module-card__icon">
                 <i class="ri-baidu-line" aria-hidden="true"></i>
               </div>
 
               <span class="admin-module-card__status">
-                Próximamente
+                Activo
               </span>
+
             </div>
 
             <h3>Mascotas</h3>
 
             <p>
-              Organiza los perfiles, características
-              y datos de las mascotas registradas.
+              Consulta y administra los perfiles, fotografías
+              e información de las mascotas registradas.
             </p>
 
-          </article>
+            <span class="admin-module-card__action">
+              Administrar mascotas
+              <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </span>
 
-          <article class="admin-module-card">
+          </a>
+
+          <!-- SERVICIOS -->
+          <a th:href="@{/admin/servicios}" class="admin-module-card" aria-label="Abrir gestión de servicios">
 
             <div class="admin-module-card__top">
+
               <div class="admin-module-card__icon">
                 <i class="ri-scissors-cut-line" aria-hidden="true"></i>
               </div>
 
               <span class="admin-module-card__status">
-                Próximamente
+                Activo
               </span>
+
             </div>
 
             <h3>Servicios</h3>
 
             <p>
-              Administra el catálogo, los precios
-              y la duración de cada servicio.
+              Administra el catálogo de grooming, los precios,
+              las descripciones y la duración de los servicios.
             </p>
 
-          </article>
+            <span class="admin-module-card__action">
+              Administrar servicios
+              <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </span>
 
-          <article class="admin-module-card">
+          </a>
+
+          <!-- HORARIOS -->
+          <a th:href="@{/admin/horarios}" class="admin-module-card" aria-label="Abrir gestión de horarios">
 
             <div class="admin-module-card__top">
+
               <div class="admin-module-card__icon">
                 <i class="ri-calendar-schedule-line" aria-hidden="true"></i>
               </div>
 
               <span class="admin-module-card__status">
-                Próximamente
+                Activo
               </span>
+
             </div>
 
             <h3>Horarios</h3>
 
             <p>
-              Organiza los horarios disponibles,
-              sus capacidades y bloqueos.
+              Crea, modifica, habilita o bloquea horarios
+              y controla la capacidad de atención.
             </p>
 
-          </article>
+            <span class="admin-module-card__action">
+              Administrar horarios
+              <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </span>
 
-          <article class="admin-module-card">
+          </a>
+
+          <!-- CITAS -->
+          <a th:href="@{/admin/citas}" class="admin-module-card" aria-label="Abrir gestión de citas">
 
             <div class="admin-module-card__top">
+
               <div class="admin-module-card__icon">
                 <i class="ri-calendar-check-line" aria-hidden="true"></i>
               </div>
 
               <span class="admin-module-card__status">
-                Próximamente
+                Activo
               </span>
+
             </div>
 
             <h3>Citas</h3>
 
             <p>
-              Consulta las reservaciones y administra
-              los estados de cada cita.
+              Consulta las reservas, revisa los servicios
+              seleccionados y actualiza el estado de cada cita.
             </p>
 
-          </article>
+            <span class="admin-module-card__action">
+              Administrar citas
+              <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </span>
 
-          <article class="admin-module-card">
+          </a>
+
+          <!-- PUNTOS -->
+          <a th:href="@{/admin/citas}" class="admin-module-card"
+            aria-label="Abrir citas para gestionar ajustes de puntos">
 
             <div class="admin-module-card__top">
+
               <div class="admin-module-card__icon">
                 <i class="ri-medal-line" aria-hidden="true"></i>
               </div>
 
-              <span class="admin-module-card__status">
-                Próximamente
+              <span class="admin-module-card__status admin-module-card__status--context">
+                Desde citas
               </span>
+
             </div>
 
             <h3>Programa de puntos</h3>
 
             <p>
-              Consulta y administra los movimientos
-              de puntos de los clientes.
+              Registra ajustes de puntos asociados a citas completadas
+              y revisa los movimientos de fidelización de los clientes.
             </p>
 
-          </article>
+            <span class="admin-module-card__action">
+              Gestionar puntos
+              <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </span>
+
+          </a>
 
         </div>
 
       </section>
 
-      <!-- Información -->
+      <!-- INFORMACIÓN -->
       <aside class="admin-information">
 
         <i class="ri-information-line" aria-hidden="true"></i>
 
         <p>
-          El panel se está construyendo por módulos.
-          Implementaremos cada sección con sus respectivas
-          validaciones, controles de acceso y operaciones
-          sobre la base de datos.
+          Los ajustes manuales del programa de puntos se realizan
+          desde las citas completadas. Los clientes pueden consultar
+          su saldo y el historial de movimientos desde su cuenta.
         </p>
 
       </aside>

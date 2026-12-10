@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -136,7 +137,6 @@ public class HorarioAdminController {
                 paginaHorarios.getTotalElements());
 
         model.addAttribute("paginaAdmin", "horarios");
-
 
         agregarAdministrador(model, authentication);
 
@@ -301,6 +301,41 @@ public class HorarioAdminController {
             redirectAttributes.addFlashAttribute(
                     "mensajeError",
                     e.getMessage());
+        }
+
+        return "redirect:/admin/horarios";
+    }
+
+    // ELIMINAR O BLOQUEAR HORARIO
+    @PostMapping("/{id}/eliminar")
+    public String eliminarHorario(
+            @PathVariable Long id,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+
+            boolean eliminado = horarioService.eliminar(id);
+
+            redirectAttributes.addFlashAttribute(
+                    "mensajeExito",
+                    eliminado
+                            ? "El horario se eliminó correctamente."
+                            : "El horario tiene citas asociadas. "
+                                    + "Se bloqueó para conservar su historial.");
+
+        } catch (IllegalArgumentException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "mensajeError",
+                    e.getMessage());
+
+        } catch (DataIntegrityViolationException e) {
+
+            redirectAttributes.addFlashAttribute(
+                    "mensajeError",
+                    "No se pudo eliminar el horario porque tiene registros asociados. "
+                            + "Se conservó la información.");
+
         }
 
         return "redirect:/admin/horarios";

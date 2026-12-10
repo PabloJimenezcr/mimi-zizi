@@ -260,6 +260,33 @@ public class HorarioService {
         horarioRepository.save(horario);
     }
 
+    // ELIMINAR O BLOQUEAR HORARIO SEGÚN SU HISTORIAL
+    @Transactional
+    public boolean eliminar(Long id) {
+
+        Horario horario = horarioRepository
+                .buscarPorIdConBloqueo(id)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No se encontró el horario solicitado."));
+
+        long citasAsociadas = citaRepository.countByHorario_Id(id);
+
+        // Si existen citas, se conserva el horario y se bloquea.
+        if (citasAsociadas > 0) {
+
+            horario.setHabilitado(false);
+
+            horarioRepository.save(horario);
+
+            return false;
+        }
+
+        // Si no existen citas asociadas, se puede eliminar.
+        horarioRepository.delete(horario);
+
+        return true;
+    }
+
     // =====================================================
     // INDICADORES ADMINISTRATIVOS
     // =====================================================

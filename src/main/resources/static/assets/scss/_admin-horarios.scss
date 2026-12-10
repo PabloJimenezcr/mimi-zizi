@@ -391,6 +391,11 @@
     background: #e9f8f1;
 }
 
+.admin-schedule-action.is-delete {
+    color: #c14e58;
+    background: #fff0f0;
+}
+
 .admin-schedule-action:hover {
     color: white;
     background: var(--admin-ink);

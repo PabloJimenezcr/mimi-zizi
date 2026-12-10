@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071b29">
+
+    <title>Ajustar puntos | Mimi y Zizi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/assets/css/main.css}" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+    <th:block th:replace="~{fragments/favicon :: favicon}"></th:block>
+</head>
+
+<body class="admin-body">
+
+    <a href="#main-content" class="admin-skip-link">
+        Saltar al contenido principal
+    </a>
+
+    <div class="admin-shell">
+
+        <div th:replace="~{fragments/admin-sidebar :: sidebar}"></div>
+
+        <button type="button" class="admin-sidebar-backdrop" data-admin-menu-close aria-label="Cerrar menú">
+        </button>
+
+        <main class="admin-main" id="main-content" tabindex="-1">
+
+            <!-- HEADER -->
+            <header class="admin-topbar">
+
+                <div class="admin-topbar__left">
+
+                    <button class="admin-menu-toggle" type="button" data-admin-menu-toggle aria-controls="adminSidebar"
+                        aria-expanded="false" aria-label="Abrir menú">
+
+                        <i class="ri-menu-2-line" aria-hidden="true"></i>
+
+                    </button>
+
+                    <nav class="admin-breadcrumb" aria-label="Ubicación">
+
+                        <a th:href="@{/admin/inicio}">
+                            Administración
+                        </a>
+
+                        <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+
+                        <a th:href="@{/admin/citas}">
+                            Citas
+                        </a>
+
+                        <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+
+                        <strong>Ajustar puntos</strong>
+
+                    </nav>
+
+                </div>
+
+                <div class="admin-topbar__identity">
+
+                    <i class="ri-shield-user-line" aria-hidden="true"></i>
+                    <span>Administrador</span>
+
+                </div>
+
+            </header>
+
+            <!-- CONTENIDO -->
+            <section class="admin-points-page">
+
+                <div class="admin-points-heading">
+
+                    <span class="section-kicker">
+                        PROGRAMA DE FIDELIDAD
+                    </span>
+
+                    <h1>Registrar ajuste de puntos</h1>
+
+                    <p>
+                        Registra una corrección o recompensa adicional
+                        asociada a una atención completada.
+                    </p>
+
+                </div>
+
+                <!-- MENSAJE DE ERROR -->
+                <div th:if="${mensajeError}" class="alert alert-danger" role="alert">
+
+                    <i class="ri-error-warning-line" aria-hidden="true"></i>
+                    <span th:text="${mensajeError}"></span>
+
+                </div>
+
+                <!-- RESUMEN DE LA CITA -->
+                <section class="admin-points-context">
+
+                    <div class="admin-points-context__icon">
+                        <i class="ri-paw-print-fill" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="admin-points-context__info">
+
+                        <span>RESERVA COMPLETADA</span>
+
+                        <h2 th:text="'Reserva #' + ${cita.id}">
+                            Reserva #125
+                        </h2>
+
+                        <p>
+                            Mascota:
+                            <strong th:text="${cita.mascota.nombre}">
+                                Luna
+                            </strong>
+                        </p>
+
+                        <p>
+                            Cliente:
+                            <strong th:text="${cita.usuario.nombreCompleto}">
+                                María
+                            </strong>
+                        </p>
+
+                        <p>
+                            Correo:
+                            <strong th:text="${cita.usuario.correo}">
+                                cliente@email.com
+                            </strong>
+                        </p>
+
+                        <p>
+                            Fecha:
+                            <strong th:text="${fechaCita}">
+                                10/12/2026
+                            </strong>
+                        </p>
+
+                    </div>
+
+                    <div class="admin-points-context__balance">
+
+                        <span>SALDO ACTUAL</span>
+
+                        <strong th:text="${saldoActual}">
+                            80
+                        </strong>
+
+                        <small>puntos</small>
+
+                    </div>
+
+                </section>
+
+                <!-- FORMULARIO -->
+                <section class="admin-points-form-card">
+
+                    <div class="admin-points-form-card__heading">
+
+                        <span class="section-kicker">
+                            NUEVO MOVIMIENTO
+                        </span>
+
+                        <h2>Información del ajuste</h2>
+
+                        <p>
+                            Utiliza cantidades positivas para agregar
+                            puntos y negativas para descontarlos.
+                        </p>
+
+                    </div>
+
+                    <form th:action="@{/admin/citas/{id}/puntos(id=${cita.id})}" method="post"
+                        class="admin-points-form">
+
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+                        <input type="hidden" name="tokenOperacion" th:value="${tokenOperacion}">
+
+                        <div class="admin-points-form__field">
+
+                            <label for="cantidad">
+                                Cantidad de puntos
+                            </label>
+
+                            <div class="admin-points-form__input">
+
+                                <i class="ri-medal-line" aria-hidden="true"></i>
+
+                                <input type="number" id="cantidad" name="cantidad" class="form-control" step="1"
+                                    min="-2147483647" max="2147483647" required placeholder="Ejemplo: 20 o -10"
+                                    aria-describedby="cantidadHelp">
+
+                            </div>
+
+                            <small id="cantidadHelp">
+                                Ejemplo: +20 agrega puntos. -10 descuenta puntos.
+                                No se permite un saldo final negativo.
+                            </small>
+
+                        </div>
+
+                        <div class="admin-points-form__field">
+
+                            <label for="motivo">
+                                Motivo del ajuste
+                            </label>
+
+                            <textarea id="motivo" name="motivo" class="form-control" rows="4" maxlength="255"
+                                minlength="3" required
+                                placeholder="Describe por qué estás registrando este movimiento..."></textarea>
+
+                            <small>
+                                Máximo 255 caracteres.
+                            </small>
+
+                        </div>
+
+                        <div class="admin-points-form__notice">
+
+                            <i class="ri-information-line" aria-hidden="true"></i>
+
+                            <p>
+                                El movimiento quedará registrado permanentemente
+                                en el historial del cliente. No se eliminarán
+                                los movimientos anteriores.
+                            </p>
+
+                        </div>
+
+                        <div class="admin-points-form__actions">
+
+                            <a th:href="@{/admin/citas}" class="admin-points-form__cancel">
+                                Cancelar
+                            </a>
+
+                            <button type="submit" class="admin-points-form__save">
+
+                                <i class="ri-save-line" aria-hidden="true"></i>
+                                Registrar movimiento
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}" defer></script>
+    <script th:src="@{/assets/js/admin.js}" defer></script>
+
+</body>
+
+</html>

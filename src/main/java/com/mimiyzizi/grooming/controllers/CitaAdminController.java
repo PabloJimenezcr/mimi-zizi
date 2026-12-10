@@ -34,7 +34,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
+import com.mimiyzizi.grooming.service.PuntosService;
+import java.util.UUID;
+import java.time.format.DateTimeFormatter;
 import com.mimiyzizi.grooming.dto.DetalleCitaAdminDTO;
 import org.springframework.web.bind.annotation.ResponseBody;
 
@@ -50,17 +52,20 @@ public class CitaAdminController {
         private final UsuarioRepository usuarioRepository;
         private final CitaRepository citaRepository;
         private final MascotaFotoService mascotaFotoService;
+        private final PuntosService puntosService;
 
         public CitaAdminController(
                         CitaService citaService,
                         UsuarioRepository usuarioRepository,
                         CitaRepository citaRepository,
-                        MascotaFotoService mascotaFotoService) {
+                        MascotaFotoService mascotaFotoService,
+                        PuntosService puntosService) {
 
                 this.citaService = citaService;
                 this.usuarioRepository = usuarioRepository;
                 this.citaRepository = citaRepository;
                 this.mascotaFotoService = mascotaFotoService;
+                this.puntosService = puntosService;
         }
 
         // LISTAR CITAS CON FILTROS Y PAGINACIÓN
@@ -268,5 +273,77 @@ public class CitaAdminController {
                         @PathVariable Long id) {
 
                 return citaService.listarServiciosDeCita(id);
+        }
+
+        // MOSTRAR FORMULARIO PARA AJUSTAR PUNTOS DE UNA CITA
+        @GetMapping("/{id}/puntos")
+        public String mostrarFormularioAjustePuntos(
+                        @PathVariable Long id,
+                        Model model) {
+
+                Cita cita = citaRepository
+                                .buscarCitaParaAjustePuntos(id)
+                                .orElseThrow(() -> new ResponseStatusException(
+                                                HttpStatus.NOT_FOUND,
+                                                "No se encontró la cita."));
+
+                if (cita.getEstado() != EstadoCita.COMPLETADA) {
+                        throw new ResponseStatusException(
+                                        HttpStatus.CONFLICT,
+                                        "Solo se pueden ajustar puntos de citas completadas.");
+                }
+
+                long saldoActual = puntosService.obtenerSaldo(
+                                cita.getUsuario().getId());
+
+                model.addAttribute("cita", cita);
+                model.addAttribute("saldoActual", saldoActual);
+                model.addAttribute("tokenOperacion", UUID.randomUUID().toString());
+                model.addAttribute("paginaAdmin", "citas");
+
+                model.addAttribute(
+                                "fechaCita",
+                                cita.getFechaCita().format(
+                                                DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+
+                return "admin/citas/puntos";
+        }
+
+        // REGISTRAR AJUSTE MANUAL DE PUNTOS
+        @PostMapping("/{id}/puntos")
+        public String registrarAjustePuntos(
+                        @PathVariable Long id,
+
+                        @RequestParam Integer cantidad,
+
+                        @RequestParam String motivo,
+
+                        @RequestParam String tokenOperacion,
+
+                        RedirectAttributes redirectAttributes) {
+
+                try {
+
+                        long nuevoSaldo = puntosService.registrarAjusteAdministrativo(
+                                        id,
+                                        cantidad,
+                                        motivo,
+                                        tokenOperacion);
+
+                        redirectAttributes.addFlashAttribute(
+                                        "mensajeExito",
+                                        "Movimiento registrado correctamente. Nuevo saldo del cliente: "
+                                                        + nuevoSaldo + " puntos.");
+
+                        return "redirect:/admin/citas";
+
+                } catch (IllegalArgumentException e) {
+
+                        redirectAttributes.addFlashAttribute(
+                                        "mensajeError",
+                                        e.getMessage());
+
+                        return "redirect:/admin/citas/" + id + "/puntos";
+                }
         }
 }

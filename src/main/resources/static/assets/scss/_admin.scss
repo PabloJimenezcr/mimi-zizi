@@ -411,7 +411,9 @@
     font-size: 3.7rem;
 }
 
-/* Módulos */
+/* =========================================================
+   MÓDULOS DEL DASHBOARD
+========================================================= */
 
 .admin-modules {
     padding-top: 2.8rem;
@@ -444,35 +446,47 @@
 }
 
 .admin-module-card {
-    min-height: 205px;
-    padding: 1.35rem;
+    display: flex;
+    min-width: 0;
+    min-height: 235px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.4rem;
+    color: var(--admin-ink);
     background: white;
     border: 1px solid var(--admin-border);
     border-radius: 20px;
-    transition: transform .25s ease, box-shadow .25s ease;
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
 }
 
 .admin-module-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 18px 40px rgba(7, 27, 41, .07);
+    color: var(--admin-ink);
+    transform: translateY(-4px);
+    border-color: rgba(255, 79, 139, .25);
+    box-shadow: 0 18px 40px rgba(7, 27, 41, .08);
 }
 
 .admin-module-card__top {
     display: flex;
+    width: 100%;
     align-items: center;
     justify-content: space-between;
-    gap: .5rem;
+    gap: .7rem;
 }
 
 .admin-module-card__icon {
     display: grid;
-    width: 46px;
-    height: 46px;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
     place-items: center;
     color: var(--admin-pink);
     background: rgba(255, 79, 139, .1);
-    border-radius: 14px;
-    font-size: 1.35rem;
+    border-radius: 15px;
+    font-size: 1.4rem;
 }
 
 .admin-module-card:nth-child(2) .admin-module-card__icon,
@@ -488,16 +502,26 @@
 }
 
 .admin-module-card__status {
-    padding: .35rem .55rem;
-    color: #647681;
-    background: #f1f4f5;
-    border-radius: 7px;
-    font-size: .62rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .38rem .6rem;
+    color: #16845f;
+    background: #e9f8f1;
+    border-radius: 8px;
+    font-size: .63rem;
     font-weight: 800;
+    white-space: nowrap;
+}
+
+.admin-module-card__status--context {
+    color: #237d86;
+    background: #e8fafa;
 }
 
 .admin-module-card h3 {
     margin: 1.2rem 0 .45rem;
+    color: var(--admin-ink);
     font: 800 1.05rem 'Manrope', sans-serif;
     letter-spacing: -.025em;
 }
@@ -506,10 +530,33 @@
     margin: 0;
     color: var(--admin-muted);
     font-size: .79rem;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
-/* Nota informativa */
+.admin-module-card__action {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin-top: auto;
+    padding-top: 1.2rem;
+    color: #d93670;
+    font-size: .75rem;
+    font-weight: 800;
+}
+
+.admin-module-card__action i {
+    font-size: 1rem;
+    transition: transform .2s ease;
+}
+
+.admin-module-card:hover .admin-module-card__action i {
+    transform: translateX(4px);
+}
+
+
+/* =========================================================
+   INFORMACIÓN DEL DASHBOARD
+========================================================= */
 
 .admin-information {
     display: flex;
@@ -523,6 +570,7 @@
 }
 
 .admin-information i {
+    flex: 0 0 auto;
     margin-top: .1rem;
     color: #237d86;
     font-size: 1.2rem;
@@ -534,6 +582,8 @@
     font-size: .8rem;
     line-height: 1.6;
 }
+
+
 
 /* Responsive */
 
@@ -630,7 +680,7 @@
     }
 
     .admin-module-card {
-        min-height: 180px;
+        min-height: 220px;
     }
 
     .admin-section-heading {

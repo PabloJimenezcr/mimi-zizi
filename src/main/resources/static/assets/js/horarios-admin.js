@@ -67,4 +67,63 @@
 
     });
 
+
+    // CONFIRMAR ELIMINACIÓN DE HORARIO
+    const deleteForms = document.querySelectorAll('.schedule-delete-form');
+
+    deleteForms.forEach((form) => {
+
+        form.addEventListener('submit', async (event) => {
+
+            event.preventDefault();
+
+            const fecha = form.dataset.scheduleDate || '';
+            const horario = form.dataset.scheduleTime || '';
+
+            let confirmed = false;
+
+            if (window.Swal) {
+
+                const result = await Swal.fire({
+
+                    title: '¿Eliminar este horario?',
+
+                    text: `Horario del ${fecha}, de ${horario}. Si tiene citas asociadas, se bloqueará en lugar de eliminarse para conservar el historial.`,
+
+                    icon: 'warning',
+
+                    showCancelButton: true,
+
+                    confirmButtonText: 'Sí, continuar',
+
+                    cancelButtonText: 'No, cancelar',
+
+                    reverseButtons: true,
+
+                    focusCancel: true,
+
+                    confirmButtonColor: '#dc3545',
+
+                    cancelButtonColor: '#647681'
+
+                });
+
+                confirmed = result.isConfirmed;
+
+            } else {
+
+                confirmed = window.confirm(
+                    `¿Deseas eliminar el horario del ${fecha}, de ${horario}? Si tiene citas asociadas, será bloqueado.`
+                );
+
+            }
+
+            if (confirmed) {
+                form.submit();
+            }
+
+        });
+
+    });
+
 })();

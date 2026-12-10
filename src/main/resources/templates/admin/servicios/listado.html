@@ -365,6 +365,24 @@
 
                                             </form>
 
+                                            <!-- ELIMINAR SERVICIO -->
+                                            <form th:action="@{/admin/servicios/{id}/eliminar(id=${servicio.id})}"
+                                                method="post" class="service-delete-form"
+                                                th:attr="data-service-name=${servicio.nombre}">
+
+                                                <input type="hidden" th:name="${_csrf.parameterName}"
+                                                    th:value="${_csrf.token}">
+
+                                                <button type="submit" class="admin-service-action is-delete"
+                                                    th:attr="aria-label=${'Eliminar ' + servicio.nombre}"
+                                                    title="Eliminar servicio">
+
+                                                    <i class="ri-delete-bin-line" aria-hidden="true"></i>
+
+                                                </button>
+
+                                            </form>
+
                                         </div>
 
                                     </td>

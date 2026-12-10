@@ -25,6 +25,9 @@ public interface CitaRepository extends JpaRepository<Cita, Long> {
                         Long horarioId,
                         EstadoCita estado);
 
+        // Contar todas las citas asociadas a un horario, incluidas las canceladas.
+        long countByHorario_Id(Long horarioId);
+
         // Buscar una cita específica que pertenezca al cliente.
         // También carga la mascota para mostrarla en la confirmación.
         @EntityGraph(attributePaths = { "mascota" })
@@ -100,6 +103,19 @@ public interface CitaRepository extends JpaRepository<Cita, Long> {
                             WHERE c.id = :id
                         """)
         Optional<Cita> buscarCitaConDetallesYBloqueo(
+                        @Param("id") Long id);
+
+        // Buscar una cita con su cliente y mascota para registrar ajustes de puntos.
+        @EntityGraph(attributePaths = {
+                        "usuario",
+                        "mascota"
+        })
+        @Query("""
+                        SELECT c
+                        FROM Cita c
+                        WHERE c.id = :id
+                        """)
+        Optional<Cita> buscarCitaParaAjustePuntos(
                         @Param("id") Long id);
 
 }
